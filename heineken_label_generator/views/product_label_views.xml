@@ -1,0 +1,116 @@
+<odoo>
+    <record id="view_product_label_list" model="ir.ui.view">
+        <field name="name">heineken.product.label.list</field>
+        <field name="model">heineken.product.label</field>
+        <field name="arch" type="xml">
+            <list string="Etiquetas de Produto">
+                <field name="label_code"/>
+                <field name="lot_number"/>
+                <field name="product_id"/>
+                <field name="production_date"/>
+                <field name="expiry_date"/>
+                <field name="document_number"/>         <!-- opcional na lista -->
+                <field name="destination"/>             <!-- opcional na lista -->
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_product_label_form" model="ir.ui.view">
+        <field name="name">heineken.product.label.form</field>
+        <field name="model">heineken.product.label</field>
+        <field name="arch" type="xml">
+            <form string="Gerar Etiqueta de Produto">
+               <header>
+                    <button name="action_print_label" 
+                            string="Imprimir PDF" 
+                            type="object" 
+                            class="oe_highlight" 
+                            modifiers="{'invisible': [['id', '=', False]]}"/>
+                    
+                    <button name="action_print_zpl_qr" 
+                            string="Imprimir Zebra (QR)" 
+                            type="object" 
+                            class="btn-success" 
+                            modifiers="{'invisible': [['id', '=', False]]}"/>
+                </header>
+
+                <sheet>
+                    <!-- NOTEBOOK COM ABAS -->
+                    <notebook>
+                        <!-- ABA 1 - Dados de Produção (antigo conteúdo) -->
+                        <page string="Dados de Produção">
+                            <group>
+                                <group string="Informações de Produção">
+                                    <field name="brewery" options="{'no_quick_create': True}"/>
+                                    <field name="production_line"/>
+                                    <field name="product_id" options="{'no_quick_create': True}"/>
+                                    <field name="product_description" readonly="1"/>
+                                    <field name="shelf_life" readonly="1"/>
+                                </group>
+                                <group string="Datas e Identificação">
+                                    <field name="production_date"/>
+                                    <field name="production_time"/>
+                                    <field name="production_second"/>
+                                    <field name="expiry_date"/>
+                                    <field name="label_number"/>
+                                </group>
+                            </group>
+
+                            <group string="Códigos Gerados">
+                                <group>
+                                    <field name="label_code" readonly="1"/>
+                                    <field name="lot_number" readonly="1"/>
+                                </group>
+                            </group>
+
+                            <group string="Visualização das Imagens" col="2">
+                                <field name="qrcode_image" 
+                                       widget="image" 
+                                       readonly="1" 
+                                       force_save="1" 
+                                       options="{'size': [200, 200]}"/>
+                                <field name="barcode_image" 
+                                       widget="image" 
+                                       readonly="1" 
+                                       force_save="1" 
+                                       options="{'size': [400, 150]}"/>
+                            </group>
+                        </page>
+
+                        <!-- ABA 2 - NOVA ABA "Controle de Destino" -->
+                        <page string="Controle de Destino">
+                            <group>
+                                <group string="Documento">
+                                    <field name="document_number" 
+                                           placeholder="Ex: NF 123456, Romaneio 789, OP 555..."/>
+                                </group>
+                                <group string="Destino">
+                                    <field name="destination"/>
+                                </group>
+                            </group>
+                            
+                            <group string="Observações">
+                                <field name="observation" 
+                                       placeholder="Motivo da avaria, responsável pela amostra, destino do scrap, etc..."/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_product_label_form" model="ir.actions.act_window">
+        <field name="name">Gerar Etiquetas</field>
+        <field name="res_model">heineken.product.label</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_product_label_list"/>
+    </record>
+
+    <menuitem id="menu_product_label" 
+              name="Gerar Etiquetas" 
+              action="action_product_label_form" 
+              parent="stock.menu_stock_root" 
+              sequence="15"/>
+</odoo>

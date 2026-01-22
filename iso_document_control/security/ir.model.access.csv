@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_iso_document_user,iso.document.user,model_iso_document,base.group_user,1,1,1,1
+access_iso_document_version_user,iso.document.version.user,model_iso_document_version,base.group_user,1,1,1,1

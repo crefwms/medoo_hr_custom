@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_viagem_meu_diario" model="ir.actions.act_window">
+        <field name="name">Minhas Viagens</field>
+        <field name="res_model">meu_diario.viagem</field>
+        <field name="view_mode">list,form</field> <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crie sua primeira viagem!
+            </p><p>
+                Registre seus destinos e planeje novas aventuras.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_lembranca_meu_diario" model="ir.actions.act_window">
+        <field name="name">Minhas Lembranças</field>
+        <field name="res_model">meu_diario.lembranca</field>
+        <field name="view_mode">list,form</field> <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registre suas lembranças de viagem!
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_meu_diario_root"
+              name="Meu Diário de Viagem"
+              sequence="10"/>
+
+    <menuitem id="menu_viagem_list"
+              name="Viagens"
+              parent="menu_meu_diario_root"
+              action="action_viagem_meu_diario"
+              sequence="1"/>
+
+    <menuitem id="menu_lembranca_list"
+              name="Lembranças"
+              parent="menu_meu_diario_root"
+              action="action_lembranca_meu_diario"
+              sequence="2"/>
+
+
+    <record id="view_viagem_list" model="ir.ui.view">
+        <field name="name">meu_diario.viagem.list</field>
+        <field name="model">meu_diario.viagem</field>
+        <field name="arch" type="xml">
+            <list string="Lista de Viagens"> <field name="name"/>
+                <field name="local"/>
+                <field name="data_inicio"/>
+                <field name="data_fim"/>
+                <field name="situacao"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_viagem_form" model="ir.ui.view">
+        <field name="name">meu_diario.viagem.form</field>
+        <field name="model">meu_diario.viagem</field>
+        <field name="arch" type="xml">
+            <form string="Detalhes da Viagem">
+                <header>
+                    <button name="action_marcar_concluida" type="object" string="Marcar como Concluída"
+                            class="oe_highlight"
+                            invisible="situacao in ('concluida', 'cancelada')"/>
+                    <field name="situacao" widget="statusbar" readonly="1"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="local"/>
+                            <field name="data_inicio"/>
+                            <field name="data_fim"/>
+                        </group>
+                        <group>
+                            <field name="capa" widget="image" class="oe_avatar"
+                                options="{'accepted_file_extensions': 'image/*', 'preview_image': 'capa'}"/>
+                        </group>
+                    </group>
+
+                    <field name="lembranca_ids">
+                        <list string="Lembranças da Viagem" editable="bottom">
+                            <field name="name"/>
+                            <field name="descricao"/>
+                            <field name="is_favorita"/>
+                        </list>
+                        <form string="Detalhes da Lembrança">
+                            <group>
+                                <field name="name"/>
+                                <field name="descricao"/>
+                                <field name="is_favorita"/>
+                                <field name="foto" widget="image" class="oe_avatar"/>
+                            </group>
+                        </form>
+                    </field>
+
+                    <notebook>
+                        <page string="Descrição Detalhada">
+                            <field name="descricao"/>
+                        </page>
+                        <page string="Notas Pessoais">
+                            <field name="notas_pessoais"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/> 
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lembranca_list" model="ir.ui.view">
+        <field name="name">meu_diario.lembranca.list</field>
+        <field name="model">meu_diario.lembranca</field>
+        <field name="arch" type="xml">
+            <list string="Lista de Lembranças"> <field name="name"/>
+                <field name="viagem_id"/>
+                <field name="is_favorita"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_lembranca_form" model="ir.ui.view">
+        <field name="name">meu_diario.lembranca.form</field>
+        <field name="model">meu_diario.lembranca</field>
+        <field name="arch" type="xml">
+            <form string="Detalhes da Lembrança">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="viagem_id"/>
+                            <field name="descricao"/>
+                            <field name="is_favorita"/>
+                        </group>
+                        <group>
+                            <field name="foto" widget="image" class="oe_avatar"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

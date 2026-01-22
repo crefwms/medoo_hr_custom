@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_applicant_form_inherit_medoo_oea" model="ir.ui.view">
+            <field name="name">hr.applicant.form.inherit.medoo.oea</field>
+            <field name="model">hr.applicant</field>
+            <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_name']" position="after">
+                    <group string="Verificações OEA (Pré-Contratação)">
+                        <field name="x_criminal_check_date"/>
+                        <field name="x_criminal_check_result"/>
+                        <field name="x_criminal_check_notes" invisible="x_criminal_check_result != 'issues'"/>
+                        <field name="x_other_pre_recruitment_checks"/>
+
+                        <separator string="Verificação de Referências"/>
+                        <field name="x_reference_check_date"/>
+                        <field name="x_reference_check_status"/>
+                        <field name="x_reference_check_notes" invisible="x_reference_check_status not in ('issues', 'no_info')"/>
+
+                        <separator string="Verificação de Redes Sociais"/>
+                        <field name="x_social_media_check_date"/>
+                        <field name="x_social_media_check_status"/>
+                        <field name="x_social_media_check_notes" invisible="x_social_media_check_status != 'issues'"/>
+
+                        <separator string="Verificação de Empregos Anteriores"/>
+                        <field name="x_previous_employment_check_date"/>
+                        <field name="x_previous_employment_check_status"/>
+                        <field name="x_previous_employment_check_notes" invisible="x_previous_employment_check_status not in ('issues', 'no_info')"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

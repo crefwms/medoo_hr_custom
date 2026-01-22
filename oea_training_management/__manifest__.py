@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Gestão de Treinamentos OEA,',
+    'version': '18.0.1.0',
+    'summary': 'Gestão completa da Matriz de Treinamento para conformidade OEA.',
+    'author': 'Medoo',
+    'company': 'C R & F Consultoria',
+    'maintainer': 'Medoo',
+    'category': 'OEA',
+    'depends': ['hr', 'website_slides', 'base'],
+    'data': [
+        'security/ir.model.access.csv',
+        'report/training_reports.xml',
+        'report/training_report_templates.xml',
+        'views/training_course_view.xml',
+        'views/training_matrix_view.xml',
+        'views/training_record_view.xml',
+        'views/employee_training_line_view.xml',
+        'views/training_dashboard.xml',
+        'views/training_menu_view.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}

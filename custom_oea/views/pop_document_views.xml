@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pop_document_view_list" model="ir.ui.view">
+        <field name="name">pop.document.list</field>
+        <field name="model">pop.document</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="active_version_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="pop_document_view_form" model="ir.ui.view">
+        <field name="name">pop.document.form</field>
+        <field name="model">pop.document</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Título do Documento..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="document_type_id"/>
+                            <field name="category_id"/>
+                        </group>
+                        <group>
+                            <field name="active_version_id"/>
+                        </group>
+                    </group>
+                     <notebook>
+                        <page string="Histórico de Versões">
+                            <field name="version_history_ids">
+                                <list>
+                                    <field name="version_number"/>
+                                    <field name="state"/>
+                                    <field name="effective_date"/>
+                                    <field name="author_id"/>
+                                </list>
+                                <form>
+                                    <header>
+                                        <button name="action_approve" string="Aprovar Versão" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                                        <button name="%(custom_oea.action_report_pop_version)d" string="Imprimir" type="action" class="oe_highlight" invisible="state != 'approved'"/>
+                                        <button name="action_make_obsolete" string="Tornar Obsoleto" type="object" invisible="state != 'approved'"/>
+                                        <field name="state" widget="statusbar" statusbar_visible="draft,approved,obsolete"/>
+                                    </header>
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="version_number"/>
+                                                <field name="author_id"/>
+                                                <field name="homologator_id"/>
+                                                <field name="approver_id"/>
+                                            </group>
+                                            <group>
+                                                <field name="effective_date"/>
+                                            </group>
+                                        </group>
+                                        <notebook>
+                                            <page string="Conteúdo do Procedimento">
+                                                <field name="change_summary" placeholder="Descreva o que mudou nesta versão..."/>
+                                                <h3>Conteúdo (use o editor abaixo ou anexe um arquivo)</h3>
+                                                <field name="content_html"/>
+                                                <group>
+                                                    <field name="attachment_file" filename="attachment_filename"/>
+                                                    <field name="attachment_filename" invisible="1"/>
+                                                </group>
+                                            </page>
+                                            <page string="Requisitos OEA Atendidos">
+                                                <field name="oea_requirement_ids"/>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pop_document" model="ir.actions.act_window">
+        <field name="name">Documentos POP</field>
+        <field name="res_model">pop.document</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_pop_management_root"
+        name="Gestão de Documentos"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_pop_document"
+        name="Documentos POP"
+        parent="menu_pop_management_root"
+        action="action_pop_document"
+        sequence="10"/>
+</odoo>

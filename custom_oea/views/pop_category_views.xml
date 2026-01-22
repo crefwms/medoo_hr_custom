@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pop_category_view_list" model="ir.ui.view">
+        <field name="name">pop.category.list</field>
+        <field name="model">pop.category</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pop_category" model="ir.actions.act_window">
+        <field name="name">Categorias de Documento</field>
+        <field name="res_model">pop.category</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem
+        id="menu_pop_management_config"
+        name="Configuração"
+        parent="menu_pop_management_root"
+        sequence="100"/>
+    
+    <menuitem
+        id="menu_pop_category"
+        name="Categorias de Documento"
+        parent="menu_pop_management_config"
+        action="action_pop_category"
+        sequence="10"/>
+</odoo>

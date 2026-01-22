@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_shelf_life_line" model="ir.actions.report">
+        <field name="name">Consulta de Shelf Life</field>
+        <field name="model">shelf.life.query.wizard.line</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">shelf_life_checker.report_shelf_life_line_template</field>
+        <field name="report_file">shelf_life_checker.report_shelf_life_line_template</field>
+        <field name="print_report_name">'Consulta Shelf Life - %s' % (object.product_id.name)</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+</odoo>

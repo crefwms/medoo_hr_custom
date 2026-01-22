@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_iso_standard_user,iso.standard.user,model_iso_standard,base.group_user,1,1,1,1
+access_iso_requirement_user,iso.requirement.user,model_iso_requirement,base.group_user,1,1,1,1

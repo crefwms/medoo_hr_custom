@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="menu_marcacao_configuracao" 
+                  name="Configuração" 
+                  parent="menu_marcacao_root" 
+                  sequence="99"/>
+
+        <menuitem id="menu_marcacao_configuracao_veiculos" 
+                  name="Configuração de Veículos" 
+                  parent="menu_marcacao_configuracao" 
+                  sequence="10"/>
+
+        <menuitem id="menu_marcacao_carroceria_tipo"
+                  name="Tipos de Carroceria"
+                  parent="menu_marcacao_configuracao_veiculos"
+                  action="action_marcacao_carroceria_tipo"
+                  sequence="10"/>
+
+        <menuitem id="menu_marcacao_amarracao_tipo"
+                  name="Tipos de Amarração"
+                  parent="menu_marcacao_configuracao_veiculos"
+                  action="action_marcacao_amarracao_tipo"
+                  sequence="20"/>
+
+        <menuitem id="menu_marcacao_aperto_tipo"
+                  name="Tipos de Aperto"
+                  parent="menu_marcacao_configuracao_veiculos"
+                  action="action_marcacao_aperto_tipo"
+                  sequence="30"/>
+
+        <menuitem id="menu_marcacao_veiculo_tipo"
+                  name="Tipos de Implemento"
+                  parent="menu_marcacao_configuracao_veiculos"
+                  action="action_marcacao_veiculo_tipo"
+                  sequence="40"/>
+
+        <menuitem id="menu_marcacao_veiculo"
+                  name="Veículos"
+                  parent="menu_marcacao_configuracao_veiculos"
+                  action="action_marcacao_veiculo"
+                  sequence="50"/>
+                  
+        <menuitem id="menu_marcacao_veiculo_geral"
+                  name="Tipos Gerais de Veículo"
+                  parent="menu_marcacao_configuracao_veiculos"
+                  action="action_marcacao_tipo_veiculo_geral"
+                  sequence="60"/>
+
+    </data>
+</odoo>

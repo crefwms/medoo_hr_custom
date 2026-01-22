@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="oea_audit_view_list" model="ir.ui.view">
+            <field name="name">oea.audit.list</field>
+            <field name="model">oea.audit</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="audit_type"/>
+                    <field name="lead_auditor_id"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="oea_audit_view_form" model="ir.ui.view">
+            <field name="name">oea.audit.form</field>
+            <field name="model">oea.audit</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_start" string="Iniciar Auditoria" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                        <button name="action_done" string="Concluir Auditoria" type="object" class="oe_highlight" invisible="state != 'in_progress'"/>
+                        <button name="action_cancel" string="Cancelar" type="object" invisible="state == 'done'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Ex: Auditoria Interna OEA - S1/2025..."/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="audit_type"/>
+                                <field name="lead_auditor_id"/>
+                                <field name="auditor_ids" widget="many2many_tags"/>
+                            </group>
+                            <group>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Escopo e Requisitos">
+                                <label for="scope"/>
+                                <field name="scope"/>
+                                <separator string="Requisitos no Escopo da Auditoria"/>
+                                <field name="requirement_ids"/>
+                            </page>
+                            <page string="Achados da Auditoria">
+                                <field name="finding_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="finding_type"/>
+                                        <field name="requirement_id"/>
+                                        <field name="action_plan_id"/>
+                                    </list>
+                                    <form>
+                                        <sheet>
+                                            <group>
+                                                <group>
+                                                    <field name="name"/>
+                                                    <field name="finding_type"/>
+                                                </group>
+                                                <group>
+                                                    <field name="requirement_id"/>
+                                                    <field name="action_plan_id" invisible="finding_type != 'non_conformity'"/>
+                                                </group>
+                                            </group>
+                                            <label for="description"/>
+                                            <field name="description"/>
+                                        </sheet>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_oea_audit" model="ir.actions.act_window">
+            <field name="name">Auditorias</field>
+            <field name="res_model">oea.audit</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem
+            id="menu_oea_audit"
+            name="Auditorias"
+            parent="menu_oea_root"
+            action="action_oea_audit"
+            sequence="40"/>
+    </data>
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_warehouse_capacity_analysis_list" model="ir.ui.view">
+        <field name="name">warehouse.capacity.analysis.list</field>
+        <field name="model">warehouse.capacity.analysis</field>
+        <field name="arch" type="xml">
+            <list string="Mapa de Capacidade do Armazém"
+                decoration-success="standard_occupancy_rate >= 110"
+                decoration-primary="standard_occupancy_rate >= 75 and standard_occupancy_rate &lt; 100"
+                decoration-warning="standard_occupancy_rate > 0 and standard_occupancy_rate &lt; 49"
+                decoration-info="pallets_occupied == 0">
+
+                <field name="parent_location_id" string="Galpão / Área" optional="show"/>
+                <field name="location_id" string="Endereço / Rua"/>
+                <field name="pallet_types" string="Tipo Plt" optional="show"/>
+                <field name="base_capacity" string="FootPrint"/>
+                <field name="standard_capacity" string="Cap. Padrão" optional="show"/>
+                <field name="pallets_occupied" string="Plt Físico"/>
+                <field name="avg_stacking_height" string="Emp. Médio (Real)" optional="show"/>
+                <field name="effective_capacity" string="Cap. Efetiva" optional="show"/>
+                <field name="standard_occupancy_rate" string="Ocup. Padrão (%)" widget="progressbar" optional="show"/>
+                <field name="effective_occupancy_rate" string="Ocup. Efetiva (%)" widget="progressbar"/>
+                <field name="distinct_production_count" string="Nº de Lotes" optional="show"/>
+                <field name="oldest_production_date" string="Produção Mais Antiga" optional="show"/>
+                <field name="newest_production_date" string="Produção Mais Nova" optional="show"/>
+                
+            </list>
+        </field>
+    </record>
+
+    <record id="view_warehouse_capacity_analysis_search" model="ir.ui.view">
+        <field name="name">warehouse.capacity.analysis.search</field>
+        <field name="model">warehouse.capacity.analysis</field>
+        <field name="arch" type="xml">
+            <search string="Procurar Mapa de Capacidade">
+                <field name="location_id" string="Endereço"/>
+                <field name="parent_location_id" string="Galpão / Área"/>
+                <separator/>
+                <filter name="group_by_parent_location" string="Galpão / Área"
+                    context="{'group_by': 'parent_location_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_warehouse_capacity_analysis" model="ir.actions.act_window">
+        <field name="name">Mapa de Capacidade</field>
+        <field name="res_model">warehouse.capacity.analysis</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_warehouse_capacity_analysis_search"/>
+    </record>
+</odoo>

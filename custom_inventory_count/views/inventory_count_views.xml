@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="inventory_count_session_list" model="ir.ui.view">
+        <field name="name">inventory.count.session.list</field>
+        <field name="model">inventory.count.session</field>
+        <field name="arch" type="xml">
+            <list string="Sessões de Contagem">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="count_type"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="inventory_count_line_form" model="ir.ui.view">
+        <field name="name">inventory.count.line.form</field>
+        <field name="priority" eval="1"/>
+        <field name="model">inventory.count.line</field>
+        <field name="arch" type="xml">
+            <form string="Item da Contagem">
+                <sheet>
+                    <header>
+   
+                    </header>
+                    <group>
+                        <field name="product_id" readonly="1"/>
+                        <field name="location_id" readonly="1"/>
+                        <!--<field name="location_name" readonly="1"/>-->
+                        <field name="expected_pallet_qty" readonly="1"/>
+                        <field name="expected_fraction_qty" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Contagens dos Conferentes">
+                            <field name="checker_line_ids">
+                                <list editable="bottom">
+                                    <field name="checker_id"/>
+                                    <field name="pallet_qty"/>
+                                    <field name="fraction_qty"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Justificativa e Notas">
+                             <group>
+                                <field name="justification"/>
+                                <field name="notes"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="inventory_count_session_form" model="ir.ui.view">
+        <field name="name">inventory.count.session.form</field>
+        <field name="model">inventory.count.session</field>
+        <field name="arch" type="xml">
+            <form string="Sessão de Contagem">
+                <header>
+                    <button name="action_export_session_lines_csv" type="object" string="Exportar Itens (CSV)" class="btn-secondary" invisible="state == 'draft'"/>
+                    <button name="action_open_import_wizard" type="object" string="Importar Itens" class="btn-secondary" invisible="state != 'draft'"/>
+                    <button name="action_start" type="object" string="Iniciar Contagem" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" type="object" string="Finalizar Contagem" class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_reset_to_draft" type="object" string="Resetar para Rascunho" invisible="state != 'done'" groups="base.group_system"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="batch_id"/>
+                        <field name="name" readonly="state == 'done'"/>
+                        <field name="date" readonly="state == 'done'"/>
+                        <field name="date_start" readonly="1"/>
+                        <field name="date_end" readonly="1"/>
+                        <field name="count_type" readonly="state == 'done'"/>
+                    </group>
+                    <notebook>
+                        <page string="Itens a Contar">
+                            <field name="count_line_ids" readonly="state == 'done'">
+                                <list editable="bottom">
+                                    <field name="location_id"/>
+                                    <field name="product_id"/>
+                                    <field name="expected_pallet_qty" string="Plt SIS"/>
+                                    <field name="expected_fraction_qty" string="Pck SIS"/>
+                                    <field name="expected_total_units" string="Tot Und SIS"/>
+                                    <field name="total_counted_pallet_qty" string="Plt FIS"/>
+                                    <field name="total_counted_fraction_qty" string="Pck SIS"/>
+                                    <field name="total_counted_units" string="Total Und SIS"/>
+                                    <field name="has_divergence" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_inventory_count_session" model="ir.actions.act_window">
+        <field name="name">Sessões de Contagem</field>
+        <field name="res_model">inventory.count.session</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem 
+        id="menu_inventory_count_root"
+        name="Gerenciamento de Inventário"
+        sequence="10"
+        groups="custom_inventory_count.group_inventory_analyst"/>
+
+    <menuitem 
+        id="menu_inventory_count_session"
+        name="Sessões de Contagem"
+        parent="menu_inventory_count_root"
+        action="action_inventory_count_session"
+        sequence="20"/>
+
+    <record id="inventory_count_line_list" model="ir.ui.view">
+        <field name="name">inventory.count.line.list</field>
+        <field name="model">inventory.count.line</field>
+        <field name="arch" type="xml">
+            <list string="Linhas com Divergência" decoration-danger="has_divergence">
+                <field name="session_id"/>
+                <field name="location_id"/>
+                <field name="product_id"/>
+                <field name="expected_total_units"/>
+                <field name="total_counted_units"/>
+                <field name="justification"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_inventory_count_line_divergences" model="ir.actions.act_window">
+            <field name="name">Relatório de Divergências</field>
+            <field name="res_model">inventory.count.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="inventory_count_line_list"/>
+            <field name="domain">[('has_divergence', '=', True), ('session_id.state', '!=', 'done')]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Nenhuma divergência encontrada nas contagens em andamento. Ótimo trabalho!
+                </p>
+            </field>
+        </record>
+
+    <menuitem id="menu_inventory_count_divergences" name="Relatório de Divergências" parent="menu_inventory_count_root" action="action_inventory_count_line_divergences" sequence="20"/>
+
+    <record id="inventory_count_line_checkers_divergence_list" model="ir.ui.view">
+        <field name="name">inventory.count.line.checkers.divergence.list</field>
+        <field name="model">inventory.count.line</field>
+        <field name="arch" type="xml">
+            <list string="Divergências entre Conferentes" decoration-warning="has_checkers_divergence">
+                <field name="session_id"/>
+                <field name="location_id"/>
+                <field name="product_id"/>
+                <field name="c1_total_units"/>
+                <field name="c2_total_units"/>
+                <field name="justification"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_inventory_count_line_checkers_divergences" model="ir.actions.act_window">
+        <field name="name">Divergências entre Conferentes</field>
+        <field name="res_model">inventory.count.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="inventory_count_line_checkers_divergence_list"/>
+        <field name="domain">[('has_checkers_divergence', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nenhuma divergência encontrada entre as contagens dos conferentes.
+            </p>
+        </field>
+    </record>
+
+   <menuitem
+        id="menu_inventory_count_root"
+        name="Gerenciamento de Inventário"
+        sequence="10"
+        groups="custom_inventory_count.group_inventory_analyst"/>
+
+    <menuitem
+        id="menu_global_kpi_dashboard"
+        name="Dashboard de KPIs"
+        parent="menu_inventory_count_root"
+        action="action_global_kpi_dashboard"
+        sequence="5"/>
+
+    <menuitem
+        id="menu_inventory_batch_submenu"
+        name="Lotes de Inventário"
+        parent="menu_inventory_count_root"
+        action="action_inventory_batch"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_inventory_count_session"
+        name="Sessões de Contagem"
+        parent="menu_inventory_count_root"
+        action="action_inventory_count_session"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_inventory_count_divergences"
+        name="Relatório de Divergências"
+        parent="menu_inventory_count_root"
+        action="action_inventory_count_line_divergences"
+        sequence="30"/>
+
+    <menuitem
+        id="menu_inventory_count_checkers_divergences"
+        name="Divergências (Conferentes)"
+        parent="menu_inventory_count_root"
+        action="action_inventory_count_line_checkers_divergences"
+        sequence="40"/>
+    
+    <menuitem
+        id="menu_warehouse_capacity"
+        name="Mapa de Capacidade"
+        parent="menu_inventory_count_root"
+        action="action_warehouse_capacity_analysis"
+        sequence="50"/>
+
+</odoo>

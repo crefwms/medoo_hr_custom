@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="iso_audit_plan_form_view" model="ir.ui.view">
+            <field name="name">iso.audit.plan.form</field>
+            <field name="model">iso.audit.plan</field>
+            <field name="arch" type="xml">
+                <form string="Plano Anual de Auditoria">
+                    <header>
+                        <button name="action_approve" string="Aprovar Plano" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                        <button name="action_done" string="Marcar como Realizado" type="object" class="oe_highlight" invisible="state != 'approved'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,approved,done"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" readonly="1"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="year"/>
+                            </group>
+                            <group>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Auditorias Programadas">
+                                <field name="audit_ids"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="iso_audit_plan_list_view" model="ir.ui.view">
+            <field name="name">iso.audit.plan.list</field>
+            <field name="model">iso.audit.plan</field>
+            <field name="arch" type="xml">
+                <list string="Planos de Auditoria" decoration-success="state == 'done'" decoration-muted="state == 'draft'">
+                    <field name="name"/>
+                    <field name="year"/>
+                    <field name="state"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="iso_audit_plan_action" model="ir.actions.act_window">
+            <field name="name">Planos Anuais de Auditoria</field>
+            <field name="res_model">iso.audit.plan</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

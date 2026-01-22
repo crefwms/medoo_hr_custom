@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- A "PLANILHA DIÁRIA DIGITAL" FINAL -->
+        <record id="view_stock_quant_list_custom_editable" model="ir.ui.view">
+            <field name="name">stock.quant.list.custom.editable</field>
+            <field name="model">stock.quant</field>
+            <field name="arch" type="xml">
+                <list string="Gestão Diária de Estoque" editable="bottom">
+                    <field name="product_id" readonly="1"/>
+                    <field name="location_id" readonly="1"/>
+                    <field name="lot_id" readonly="1"/>
+                    <field name="quant_pallet_qty" readonly="1"/>
+                    <field name="quant_fraction_qty" readonly="1"/>
+                    <field name="quantity" readonly="1" string="Total (Unidades)"/>
+                    <field name="lot_production_date"/>
+                    <field name="lot_veto_date"/>
+                    <field name="lot_commercial_limit_date"/>
+                    <field name="lot_quality_status"/>
+                    <field name="lot_reason_id"/>
+                    <field name="lot_reason_notes"/>
+                    <field name="lot_rnc_number"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- AÇÃO DE JANELA ATUALIZADA -->
+        <record id="action_stock_quant_custom" model="ir.actions.act_window">
+            <field name="name">Gestão Diária de Estoque</field>
+            <field name="res_model">stock.quant</field>
+            <field name="view_mode">list</field>
+            <field name="view_id" ref="view_stock_quant_list_custom_editable"/>
+            <field name="context">{'search_default_internal_loc': 1, 'search_default_group_by_location': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                  Esta é a sua tela de gestão diária. Use os filtros para encontrar o que precisa.
+                </p>
+            </field>
+        </record>
+        
+        <menuitem
+            id="menu_stock_quant_custom"
+            name="Gestão Diária de Estoque"
+            parent="custom_inventory_count.menu_inventory_count_root"
+            action="action_stock_quant_custom"
+            sequence="50"
+            groups="custom_inventory_count.group_inventory_analyst"/>
+    </data>
+</odoo>

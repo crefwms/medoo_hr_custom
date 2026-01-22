@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spm_training_record_view_graph" model="ir.ui.view">
+        <field name="name">spm.training.record.graph</field>
+        <field name="model">spm.training.record</field>
+        <field name="arch" type="xml">
+            <graph string="Análise de Treinamentos">
+                <field name="course_id" type="row"/>
+                <field name="state" type="col"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="spm_training_record_view_pivot" model="ir.ui.view">
+        <field name="name">spm.training.record.pivot</field>
+        <field name="model">spm.training.record</field>
+        <field name="arch" type="xml">
+            <pivot string="Análise de Treinamentos">
+                <field name="course_id" type="row"/>
+                <field name="instructor_id" type="col"/>
+            </pivot>
+        </field>
+    </record>
+</odoo>

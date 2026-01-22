@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="inventory_count_session_conferente_list" model="ir.ui.view">
+            <field name="name">inventory.count.session.conferente.list</field>
+            <field name="model">inventory.count.session</field>
+            <field name="arch" type="xml">
+                <list string="Sessões de Contagem Ativas">
+                    <field name="name"/>
+                    <field name="date"/>
+                    <button name="action_open_lines_for_conferente" type="object" string="Abrir Itens" class="btn-primary"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="inventory_count_line_conferente_list" model="ir.ui.view">
+            <field name="name">inventory.count.line.conferente.list</field>
+            <field name="model">inventory.count.line</field>
+            <field name="arch" type="xml">
+                <list string="Itens a Contar" decoration-success="counted_by_me == True">
+                    <field name="session_id" string="Nome da Contagem"/>
+                    <field name="location_id"/>
+                    <field name="product_id"/>
+                    <field name="total_counted_units"/>
+                    <field name="total_counted_pallet_qty"/>
+                    <field name="counted_by_me" string="Status"/>
+                </list>
+            </field>
+        </record>
+        
+        <record id="inventory_count_line_conferente_form" model="ir.ui.view">
+            <field name="name">inventory.count.line.conferente.form</field>
+            <field name="model">inventory.count.line</field>
+            <field name="priority" eval="99"/>
+            <field name="arch" type="xml">
+                <form string="Registrar Minha Contagem">
+                    <header>
+                        <button name="action_save_and_next" type="object" string="Salvar e Próximo" class="btn-primary" data-hotkey="n"/>
+                        <button name="action_open_add_item_wizard" type="object" string="Adicionar Outro Item" class="btn-secondary"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="session_id" invisible="1"/>
+                            <field name="product_id" readonly="id != False"/>
+                            <field name="location_id" readonly="id != False"/>
+                        </group>
+
+                        <notebook>
+                            <page string="Minhas Contagens">
+                                <field name="my_checker_line_ids">
+                                    <list editable="bottom">
+                                        <field name="checker_id" readonly="1"/>
+                                        <field name="pallet_qty"/>
+                                        <field name="fraction_qty"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_inventory_count_line_conferente" model="ir.actions.act_window">
+            <field name="name">Itens a Contar</field>
+            <field name="res_model">inventory.count.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('inventory_count_line_conferente_list')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('inventory_count_line_conferente_form')})
+            ]"/>
+        </record>
+
+        <record id="action_conferente_main" model="ir.actions.act_window">
+            <field name="name">Minhas Pranchetas de Contagem</field>
+            <field name="res_model">inventory.count.session</field>
+            <field name="view_mode">list</field>
+            <field name="view_id" ref="inventory_count_session_conferente_list"/>
+            <field name="domain">[('state', '=', 'in_progress')]</field>
+        </record>
+
+        <record id="inventory_count_line_conferente_form_with_image" model="ir.ui.view">
+            <field name="name">inventory.count.line.form.inherit.image</field>
+            <field name="model">inventory.count.line</field>
+            <field name="inherit_id" ref="custom_inventory_count.inventory_count_line_conferente_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[field[@name='product_id']]" position="after">
+                    <group class="oe_avatar">
+                        <field name="product_image" widget="image" class="oe_avatar" readonly="1"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <menuitem
+            id="menu_conferente_root"
+            name="Minhas Contagens"
+            sequence="5"/>
+
+        <menuitem
+            id="menu_conferente_pranchetas"
+            name="Pranchetas de Contagem"
+            parent="custom_inventory_count.menu_conferente_root"
+            action="action_conferente_main"
+            sequence="10"/>
+
+        
+    </data>
+</odoo>

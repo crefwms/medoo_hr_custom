@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="oea_requirement_category_view_form" model="ir.ui.view">
+            <field name="name">oea.requirement.category.form</field>
+            <field name="model">oea.requirement.category</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="parent_id"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <record id="oea_requirement_category_view_list" model="ir.ui.view">
+            <field name="name">oea.requirement.category.list</field>
+            <field name="model">oea.requirement.category</field>
+            <field name="arch" type="xml">
+                <list editable="bottom">
+                    <field name="name"/>
+                    <field name="parent_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_oea_requirement_category" model="ir.actions.act_window">
+            <field name="name">Categorias de Requisitos</field>
+            <field name="res_model">oea.requirement.category</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="oea_requirement_view_list" model="ir.ui.view">
+            <field name="name">oea.requirement.list</field>
+            <field name="model">oea.requirement</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="item_number" string="Item"/>
+                    <field name="name"/>
+                    <field name="category_id"/>
+                    <field name="qualifier"/>
+                    <field name="status"/>
+                    <field name="responsible_user_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="oea_requirement_view_form" model="ir.ui.view">
+            <field name="name">oea.requirement.form</field>
+            <field name="model">oea.requirement</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="create_action_plan" string="Criar Plano de Ação" type="object" class="oe_highlight" invisible="status != 'non_conforming'"/>
+
+                        <button name="action_start_evaluation" string="Iniciar Avaliação" type="object" invisible="status != 'not_evaluated'"/>
+                        <button name="action_mark_conforming" string="Marcar como Conforme" type="object" class="oe_highlight" invisible="status != 'in_progress'"/>
+                        <button name="action_mark_non_conforming" string="Marcar como Não Conforme" type="object" invisible="status != 'in_progress'"/>
+
+                        <field name="status" widget="statusbar" statusbar_visible="not_evaluated,in_progress,conforming,non_conforming"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name" placeholder="Ex: Inscrição e regularidade do CNPJ..."/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="item_number"/>
+                                <field name="category_id"/>
+                                <field name="qualifier"/>
+                            </group>
+                            <group>
+                                <field name="responsible_user_id"/>
+                                <field name="intervenient_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Detalhamento do Requisito">
+                                <group>
+                                    <field name="requirement_text" nolabel="1"/>
+                                </group>
+                            </page>
+                            <page string="Guia de Implementação">
+                                <group>
+                                    <field name="implementation_guide" nolabel="1"/>
+                                </group>
+                            </page>
+                            <page string="POPs de Evidência">
+                                <field name="pop_version_ids"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <record id="action_oea_requirement" model="ir.actions.act_window">
+            <field name="name">Requisitos OEA</field>
+            <field name="res_model">oea.requirement</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="oea_intervenient_view_list" model="ir.ui.view">
+            <field name="name">oea.intervenient.list</field>
+            <field name="model">oea.intervenient</field>
+            <field name="arch" type="xml">
+                <list editable="bottom">
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_oea_intervenient" model="ir.actions.act_window">
+            <field name="name">Intervenientes</field>
+            <field name="res_model">oea.intervenient</field>
+            <field name="view_mode">list</field>
+        </record>
+
+        <menuitem id="menu_oea_root" name="Gestão OEA" sequence="20"/>
+        <menuitem id="menu_oea_requirement" name="Requisitos" parent="menu_oea_root" action="action_oea_requirement" sequence="10"/>
+        <menuitem id="menu_oea_config" name="Configuração" parent="menu_oea_root" sequence="100"/>
+        <menuitem id="menu_oea_requirement_category" name="Categorias de Requisitos" parent="menu_oea_config" action="action_oea_requirement_category" sequence="10"/>
+        <menuitem id="menu_oea_intervenient" name="Intervenientes" parent="menu_oea_config" action="action_oea_intervenient" sequence="20"/>
+
+    </data> 
+</odoo>

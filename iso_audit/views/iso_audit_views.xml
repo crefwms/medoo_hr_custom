@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="iso_audit_form_view" model="ir.ui.view">
+            <field name="name">iso.audit.form</field>
+            <field name="model">iso.audit</field>
+            <field name="arch" type="xml">
+                <form string="Auditoria">
+                    <header>
+                         <button name="action_start" string="Iniciar Auditoria" type="object" class="oe_highlight" invisible="state != 'planned'"/>
+                        <button name="action_finish" string="Finalizar Auditoria" type="object" class="oe_highlight" invisible="state != 'in_progress'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="planned,in_progress,done"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Ex: Auditoria Interna do Processo de Compras"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="plan_id"/>
+                                <field name="auditor_ids" widget="many2many_tags"/>
+                            </group>
+                            <group>
+                                <field name="planned_start_date"/>
+                                <field name="planned_end_date"/>
+                            </group>
+                        </group>
+                        <group string="Escopo da Auditoria">
+                             <field name="scope" nolabel="1" placeholder="Detalhe aqui os processos, áreas e requisitos que serão auditados..."/>
+                        </group>
+                        <notebook>
+                            <page string="Constatações da Auditoria">
+                                <field name="finding_ids">
+                                    <list editable="bottom">
+                                        <field name="requirement_id"/>
+                                        <field name="finding_type"/>
+                                        <field name="description"/>
+                                        <field name="nonconformity_id" readonly="1"/>
+                                        <button name="action_create_non_conformity" type="object"
+                                            string="Criar NC"
+                                            help="Cria uma Não Conformidade a partir desta constatação"
+                                            invisible="finding_type != 'non_conformity' or nonconformity_id != False"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="iso_audit_list_view" model="ir.ui.view">
+            <field name="name">iso.audit.list</field>
+            <field name="model">iso.audit</field>
+            <field name="arch" type="xml">
+                <list string="Auditorias" decoration-success="state == 'done'" decoration-warning="state == 'in-progress'" decoration-info="state == 'planned'" decoration-danger="state == 'cancelled'">
+                    <field name="name"/>
+                    <field name="plan_id"/>
+                    <field name="state"/>
+                    <field name="planned_start_date"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="iso_audit_action" model="ir.actions.act_window">
+            <field name="name">Auditorias</field>
+            <field name="res_model">iso.audit</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

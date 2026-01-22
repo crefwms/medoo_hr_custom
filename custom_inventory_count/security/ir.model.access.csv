@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_inventory_batch,access.inventory.batch,model_inventory_batch,base.group_user,1,1,1,1
+access_inventory_count_session,access.inventory.count.session,model_inventory_count_session,base.group_user,1,1,1,1
+access_inventory_count_line,access.inventory.count.line,model_inventory_count_line,base.group_user,1,1,1,1
+access_inventory_count_checker_line,access.inventory.count.checker.line,model_inventory_count_checker_line,base.group_user,1,1,1,1
+access_import_count_lines_wizard,access.import.count.lines.wizard,model_import_count_lines_wizard,base.group_user,1,1,1,1
+access_consolidated_analysis_line,access.consolidated.analysis.line,model_consolidated_analysis_line,base.group_user,1,1,1,1
+access_consolidated_analysis_wizard,access.consolidated.analysis.wizard,model_consolidated_analysis_wizard,base.group_user,1,1,1,1
+access_import_sap_reconciliation_wizard,access.import.sap.reconciliation.wizard,model_import_sap_reconciliation_wizard,base.group_user,1,1,1,1
+access_add_found_item_wizard,access.add.found.item.wizard,model_add_found_item_wizard,base.group_user,1,1,1,1
+access_snapshot_line_analyst,snapshot.line.analyst,model_snapshot_line,custom_inventory_count.group_inventory_analyst,1,1,1,1
+access_snapshot_line_viewer,snapshot.line.viewer,model_snapshot_line,custom_inventory_count.group_inventory_snapshot_viewer,1,0,0,0
+access_warehouse_capacity_analysis_user,warehouse.capacity.analysis.user,model_warehouse_capacity_analysis,base.group_user,1,0,0,0
+access_warehouse_occupancy_detail_user,warehouse.occupancy.detail.user,model_warehouse_occupancy_detail,base.group_user,1,0,0,0
+access_global_kpi_dashboard_user,global.kpi.dashboard.user,model_global_kpi_dashboard,base.group_user,1,0,0,0
+access_snapshot_line_user,snapshot.line user,model_snapshot_line,base.group_user,1,1,1,1

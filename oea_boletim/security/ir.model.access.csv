@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_oea_boletim_user,oea.boletim.user,model_oea_boletim,base.group_user,1,1,1,1
+access_oea_boletim_retrabalho_user,oea.boletim.retrabalho.user,model_oea_boletim_retrabalho,base.group_user,1,1,1,1

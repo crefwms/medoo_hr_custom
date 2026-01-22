@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_warehouse_occupancy_detail_list" model="ir.ui.view">
+        <field name="name">warehouse.occupancy.detail.list</field>
+        <field name="model">warehouse.occupancy.detail</field>
+        <field name="arch" type="xml">
+            <list string="Detalhe da Ocupação por Produto"
+                decoration-danger="shelf_life_percentage &lt; 25 or lock_status == 'bloqueado'"
+                decoration-warning="shelf_life_percentage &gt;= 25 and shelf_life_percentage &lt; 50"
+                decoration-success="shelf_life_percentage &gt;= 75">
+                <field name="location_id" string="Endereço"/>
+                <field name="product_id"/>
+                <field name="pallet_qty" string="Qtd Paletes"/>
+                <field name="production_date"/>
+                <field name="commercialization_deadline"/>
+                <field name="lock_status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_warehouse_occupancy_detail_search" model="ir.ui.view">
+        <field name="name">warehouse.occupancy.detail.search</field>
+        <field name="model">warehouse.occupancy.detail</field>
+        <field name="arch" type="xml">
+            <search string="Procurar Detalhe da Ocupação">
+                <field name="product_id"/>
+                <field name="location_id"/>
+                <field name="production_date"/>
+                <separator/>
+                <filter name="group_by_location" string="Endereço" context="{'group_by': 'location_id'}"/>
+                <filter name="group_by_product" string="Produto" context="{'group_by': 'product_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_warehouse_occupancy_detail" model="ir.actions.act_window">
+        <field name="name">Detalhe da Ocupação</field>
+        <field name="res_model">warehouse.occupancy.detail</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_warehouse_occupancy_detail_search"/>
+        <field name="context">{'group_by': ['location_id']}</field>
+    </record>
+
+    <menuitem
+        id="menu_warehouse_occupancy_detail"
+        name="Detalhe da Ocupação"
+        parent="custom_inventory_count.menu_conferente_root"
+        action="action_warehouse_occupancy_detail"
+        sequence="35"/>
+</odoo>

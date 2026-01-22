@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_equipment_label">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-foreach="docs" t-as="o">
+                    <div style="width: 90mm; height: 50mm; border: 1px solid black; padding: 5px; margin: 10px; text-align: center; font-family: sans-serif;">
+                        <h3 style="margin-top: 5px; margin-bottom: 5px;"><t t-esc="o.name"/></h3>
+                        <p style="margin: 0; font-size: 12px;"><t t-esc="o.point_id.name"/></p>
+                        <img t-if="o.qr_code" t-att-src="'data:image/png;base64,%s' % o.qr_code.decode('utf-8')" style="width: 40mm; height: 40mm;"/>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+    
+    <record id="action_report_equipment_label" model="ir.actions.report">
+        <field name="name">Etiqueta de Equipamento</field>
+        <field name="model">fire.safety.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_fire_safety.report_equipment_label</field>
+        <field name="report_file">custom_fire_safety.report_equipment_label</field>
+        <field name="binding_model_id" ref="model_fire_safety_equipment"/>
+        <field name="binding_type">report</field>
+    </record>
+    
+    <template id="report_point_label">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-foreach="docs" t-as="o">
+                    <div style="width: 90mm; height: 50mm; border: 1px solid black; padding: 5px; margin: 10px; text-align: center; font-family: sans-serif;">
+                        <h3 style="margin-top: 5px; margin-bottom: 5px; color: #B22222;">PONTO DE SEGURANÇA</h3>
+                        <h4 style="margin: 0;"><t t-esc="o.name"/></h4>
+                        <p style="margin: 0; font-size: 12px;"><t t-esc="o.location_description"/></p>
+                        <img t-if="o.qr_code" t-att-src="'data:image/png;base64,%s' % o.qr_code.decode('utf-8')" style="width: 35mm; height: 35mm;"/>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <record id="action_report_point_label" model="ir.actions.report">
+        <field name="name">Etiqueta de Ponto de Segurança</field>
+        <field name="model">safety.point</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_fire_safety.report_point_label</field>
+        <field name="report_file">custom_fire_safety.report_point_label</field>
+        <field name="binding_model_id" ref="model_safety_point"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

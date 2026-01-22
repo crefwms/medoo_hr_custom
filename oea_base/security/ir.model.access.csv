@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_oea_base,access_oea_base,model_oea_base,base.group_user,1,0,0,0
+access_oea_requirement,access_oea_requirement,model_oea_requirement,base.group_user,1,1,1,1
+access_oea_audit_checklist,access_oea_audit_checklist,model_oea_audit_checklist,base.group_user,1,1,1,1
+access_oea_requirement_user,oea.requirement,model_oea_requirement,base.group_user,1,1,1,0
+
+
+

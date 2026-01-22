@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="add_found_item_wizard_form_view" model="ir.ui.view">
+        <field name="name">add.found.item.wizard.form</field>
+        <field name="model">add.found.item.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Adicionar Item Encontrado">
+                <p>Use este assistente quando encontrar um produto que não estava na lista de contagem para este endereço.</p>
+                <group>
+                    <field name="product_id" options="{'no_create': True}"/>
+                    <field name="pallet_qty"/>
+                    <field name="fraction_qty"/>
+                </group>
+                <footer>
+                    <button name="action_add_item" type="object" string="Adicionar e Registrar Contagem" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="inventory_count_line_conferente_form_add_button" model="ir.ui.view">
+        <field name="name">inventory.count.line.conferente.form.add.button</field>
+        <field name="model">inventory.count.line</field>
+        <field name="inherit_id" ref="custom_inventory_count.inventory_count_line_conferente_form"/>
+        <field name="arch" type="xml">
+            <form position="inside">
+                <header>
+                    <button name="action_open_add_item_wizard" type="object" string="Adicionar Item Encontrado" class="btn-secondary"/>
+                </header>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spm_training_course_view_list" model="ir.ui.view">
+        <field name="name">spm.training.course.list</field>
+        <field name="model">spm.training.course</field>
+        <field name="arch" type="xml">
+            <list string="Catálogo de Cursos">
+                <field name="name"/>
+                <field name="course_type"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="spm_training_course_view_form" model="ir.ui.view">
+        <field name="name">spm.training.course.form</field>
+        <field name="model">spm.training.course</field>
+        <field name="arch" type="xml">
+            <form string="Curso de Treinamento">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="course_type"/>
+                        </group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Conteúdo e Cargos-Alvo">
+                            <field name="default_content" placeholder="Descreva o conteúdo padrão para este curso..."/>
+                            <separator string="Cargos-Alvo Recomendados"/>
+                            <field name="target_job_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

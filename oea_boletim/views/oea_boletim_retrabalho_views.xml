@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oea_boletim_retrabalho_list_view" model="ir.ui.view">
+        <field name="name">oea.boletim.retrabalho.list</field>
+        <field name="model">oea.boletim.retrabalho</field>
+        <field name="arch" type="xml">
+            <list string="Linhas de Retrabalho">
+                <field name="boletim_id"/>
+                <field name="tipo_ocorrencia_boletim"/>
+                <field name="etiqueta_palete"/>
+                <field name="produto_original_id" optional="show"/>
+                <field name="produto_substituto_id" optional="show"/>
+                <field name="quantidade_trocada" optional="show"/>
+                <field name="quantidade_pack_por_palete" optional="show"/>
+                <field name="responsavel_acao_id"/>
+                <field name="prazo_conclusao" optional="show"/>
+                <field name="houve_retrabalho" optional="show"/>
+                <field name="causa_identificada" optional="hide"/>
+                <field name="acoes_executadas" optional="hide"/>
+                <field name="laudo_tecnico" optional="hide"/>
+                </list>
+        </field>
+    </record>
+
+    <record id="oea_boletim_retrabalho_form_view" model="ir.ui.view">
+        <field name="name">oea.boletim.retrabalho.form</field>
+        <field name="model">oea.boletim.retrabalho</field>
+        <field name="arch" type="xml">
+            <form string="Detalhe do Retrabalho">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="boletim_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="etiqueta_palete"/>
+                            <field name="houve_retrabalho"/>
+                            <field name="produto_original_id"/>
+                            <field name="produto_substituto_id"/>
+                            <field name="quantidade_trocada"/>
+                            <field name="unidade_medida_id"/>
+                        </group>
+                        <group>
+                            <field name="prazo_conclusao"/>
+                            <field name="quantidade_pack_por_palete" optional="show"/>
+                            <field name="responsavel_acao_id"/>
+                        </group>
+                    </group>
+                    <group string="Detalhes e Plano">
+                        <field name="causa_identificada"/>
+                        <field name="plano_acao"/>
+                        <field name="acoes_executadas"/>
+                        <field name="laudo_tecnico"/>
+                    </group>
+                    <group string="Evidência do Retrabalho">
+                         <field name="foto_retrabalho" widget="image" class="oe_avatar"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="oea_boletim_retrabalho_action" model="ir.actions.act_window">
+        <field name="name">Todas as Linhas de Retrabalho</field>
+        <field name="res_model">oea.boletim.retrabalho</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('oea_boletim_retrabalho_list_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('oea_boletim_retrabalho_form_view')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nenhuma linha de retrabalho encontrada.
+            </p><p>
+                As linhas de retrabalho são criadas a partir dos Boletins de Ocorrência.
+            </p>
+        </field>
+    </record>
+</odoo>

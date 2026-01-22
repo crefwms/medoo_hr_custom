@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_marcacao_registro" model="ir.actions.act_window">
+            <field name="name">Marcações</field>
+            <field name="res_model">marcacao.registro</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crie sua primeira Marcação de Veículo!
+                </p>
+            </field>
+        </record>
+
+        <record id="action_marcacao_carroceria_tipo" model="ir.actions.act_window">
+            <field name="name">Tipos de Carroceria</field>
+            <field name="res_model">marcacao.carroceria.tipo</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_marcacao_amarracao_tipo" model="ir.actions.act_window">
+            <field name="name">Tipos de Amarração</field>
+            <field name="res_model">marcacao.amarracao.tipo</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_marcacao_aperto_tipo" model="ir.actions.act_window">
+            <field name="name">Tipos de Aperto</field>
+            <field name="res_model">marcacao.aperto.tipo</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_marcacao_veiculo_tipo" model="ir.actions.act_window">
+            <field name="name">Tipos de Implemento</field>
+            <field name="res_model">marcacao.veiculo.tipo</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_marcacao_veiculo" model="ir.actions.act_window">
+            <field name="name">Veículos</field>
+            <field name="res_model">marcacao.veiculo</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+         <record id="action_marcacao_tipo_veiculo_geral" model="ir.actions.act_window">
+            <field name="name">Tipos Gerais de Veículo</field>
+            <field name="res_model">marcacao.tipo.veiculo.geral</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+
+        <record id="view_marcacao_registro_form" model="ir.ui.view">
+            <field name="name">marcacao.registro.form</field>
+            <field name="model">marcacao.registro</field>
+            <field name="arch" type="xml">
+                <form string="Marcação de Veículo">
+                    <header>
+                        <button name="action_go_to_patio" string="Entrar no Pátio" type="object" class="oe_highlight" invisible="state != 'marcado'"/>
+                        <button name="action_start_operation" string="Iniciar Operação" type="object" class="oe_highlight" invisible="state != 'patio'"/>
+                        <button name="action_finish_operation" string="Finalizar Operação" type="object" class="oe_highlight" invisible="state != 'operando'"/>
+                        <button name="action_set_to_marcado" string="Setar como Marcado" type="object" invisible="state in ('marcado', 'patio', 'operando', 'finalizado')"/>
+                        <button name="action_cancel" string="Cancelar Marcação" type="object" invisible="state in ('cancelado', 'finalizado')"/>
+                        <field name="state" widget="statusbar" statusbar_visible="marcado,patio,operando,finalizado"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" invisible="1">
+                        </div>
+                        <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <div class="oe_right oe_button_box" name="qrcode_box" invisible="not name">
+                        <field name="qr_code_image" widget="image" class="oe_avatar" options="{'image_preview': 'never'}" nolabel="1"/>
+                        <label for="name" string="Código da Marcação:" class="oe_inline"/> <field name="name" readonly="1" class="oe_inline"/>
+                        <p class="oe_grey">Escaneie para detalhes.</p>
+                    </div>
+                    <group>
+                        <group string="Informações da Marcação">
+                            <field name="motorista_id"/>
+                            <field name="transportadora_id"/>
+                            <field name="data_chegada"/>
+                            <field name="data_entrada"/>
+                            <field name="data_saida"/>
+                            <field name="location_id"/>
+                        </group>
+                        <group string="Detalhes do Veículo">
+                            <field name="veiculo_cavalo_id"/>
+                            <field name="veiculo_implemento_id"/>
+                            <field name="total_eixos"/>
+                            <field name="carroceria_id" invisible="not veiculo_implemento_id"/>
+                            <field name="eixos_qty" invisible="not veiculo_implemento_id"/>
+                            <field name="capacidade_pbr1" invisible="not veiculo_implemento_id"/>
+                            <field name="amarracao_id" invisible="not veiculo_implemento_id"/>
+                            <field name="aperto_id" invisible="not veiculo_implemento_id"/>
+                            <field name="lacres_padrao_qty" invisible="not veiculo_implemento_id"/>
+                        </group>
+                        </group>
+                        <notebook>
+                            <page string="Detalhes da Operação">
+                                <group>
+                                    <group>
+                                        <field name="tipo_operacao_principal"/>
+                                        <field name="tipo_operacao_inbound" invisible="tipo_operacao_principal not in ['in', 'inout']"/>
+                                        <field name="tipo_operacao_outbound" invisible="tipo_operacao_principal not in ['out', 'inout']"/>
+                                        <field name="tipo_frete"/>
+                                    </group>
+                                    <group>
+                                        <field name="requer_troca_nf"/>
+                                        <field name="troca_nf_inicio" invisible="not requer_troca_nf"/>
+                                        <field name="troca_nf_fim" invisible="not requer_troca_nf"/>
+                                    </group>
+                                </group>
+                                <group string="Priorização e Lacre (Outbound)" invisible="tipo_operacao_principal not in ['out', 'inout']">
+                                    <group>
+                                        <field name="prioridade_outbound" invisible="tipo_operacao_principal not in ['out', 'inout']"/>
+                                        <field name="canal_venda" invisible="tipo_operacao_principal not in ['out', 'inout']"/>
+                                    </group>
+                                    <group>
+                                        <field name="requer_lacre" invisible="tipo_operacao_principal not in ['out', 'inout']"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_marcacao_registro_list" model="ir.ui.view">
+            <field name="name">marcacao.registro.list</field>
+            <field name="model">marcacao.registro</field>
+            <field name="arch" type="xml">
+                <list string="Lista de Marcações">
+                    <field name="name"/>
+                    <field name="motorista_id"/>
+                    <field name="transportadora_id"/>
+                    <field name="veiculo_cavalo_id"/>
+                    <field name="tipo_operacao_principal"/>
+                    <field name="data_chegada"/>
+                    <field name="state" widget="badge"/>
+                    <field name="data_entrada" optional="hide"/>
+                    <field name="data_saida" optional="hide"/>
+                    <field name="location_id" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="marcacao_carroceria_tipo_form_view" model="ir.ui.view">
+            <field name="name">marcacao.carroceria.tipo.form</field>
+            <field name="model">marcacao.carroceria.tipo</field>
+            <field name="arch" type="xml">
+                <form string="Tipo de Carroceria">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="marcacao_carroceria_tipo_list_view" model="ir.ui.view">
+            <field name="name">marcacao.carroceria.tipo.list</field>
+            <field name="model">marcacao.carroceria.tipo</field>
+            <field name="arch" type="xml">
+                <list string="Tipos de Carroceria">
+                    <field name="name"/>
+                    <field name="description"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="marcacao_amarracao_tipo_form_view" model="ir.ui.view">
+            <field name="name">marcacao.amarracao.tipo.form</field>
+            <field name="model">marcacao.amarracao.tipo</field>
+            <field name="arch" type="xml">
+                <form string="Tipo de Amarração">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="marcacao_amarracao_tipo_list_view" model="ir.ui.view">
+            <field name="name">marcacao.amarracao.tipo.list</field>
+            <field name="model">marcacao.amarracao.tipo</field>
+            <field name="arch" type="xml">
+                <list string="Tipos de Amarração">
+                    <field name="name"/>
+                    <field name="description"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="marcacao_aperto_tipo_form_view" model="ir.ui.view">
+            <field name="name">marcacao.aperto.tipo.form</field>
+            <field name="model">marcacao.aperto.tipo</field>
+            <field name="arch" type="xml">
+                <form string="Tipo de Aperto">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="marcacao_aperto_tipo_list_view" model="ir.ui.view">
+            <field name="name">marcacao.aperto.tipo.list</field>
+            <field name="model">marcacao.aperto.tipo</field>
+            <field name="arch" type="xml">
+                <list string="Tipos de Aperto">
+                    <field name="name"/>
+                    <field name="description"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="marcacao_veiculo_tipo_form_view" model="ir.ui.view">
+            <field name="name">marcacao.veiculo.tipo.form</field>
+            <field name="model">marcacao.veiculo.tipo</field>
+            <field name="arch" type="xml">
+                <form string="Tipo de Implemento">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="carroceria_id"/>
+                                <field name="capacidade_pbr1"/>
+                            </group>
+                            <group>
+                                <field name="amarracao_id"/>
+                                <field name="aperto_id"/>
+                                <field name="lacres_padrao_qty"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="marcacao_veiculo_tipo_list_view" model="ir.ui.view">
+            <field name="name">marcacao.veiculo.tipo.list</field>
+            <field name="model">marcacao.veiculo.tipo</field>
+            <field name="arch" type="xml">
+                <list string="Tipos de Implemento">
+                    <field name="name"/>
+                    <field name="carroceria_id"/>
+                    <field name="capacidade_pbr1"/>
+                    <field name="lacres_padrao_qty"/>
+                </list>
+            </field>
+        </record>
+        
+        <record id="marcacao_tipo_veiculo_geral_form_view" model="ir.ui.view">
+            <field name="name">marcacao.tipo.veiculo.geral.form</field>
+            <field name="model">marcacao.tipo.veiculo.geral</field>
+            <field name="arch" type="xml">
+                <form string="Tipo Geral de Veículo">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="marcacao_tipo_veiculo_geral_list_view" model="ir.ui.view">
+            <field name="name">marcacao.tipo.veiculo.geral.list</field>
+            <field name="model">marcacao.tipo.veiculo.geral</field>
+            <field name="arch" type="xml">
+                <list string="Tipos Gerais de Veículo">
+                    <field name="name"/>
+                    <field name="description"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="marcacao_veiculo_form_view" model="ir.ui.view">
+        <field name="name">marcacao.veiculo.form</field>
+        <field name="model">marcacao.veiculo</field>
+        <field name="arch" type="xml">
+            <form string="Veículo">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="placa"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="tipo_componente"/>
+                            <field name="tipo_veiculo_geral_id"/>
+                            <field name="eixos_qty"/>
+                            <field name="transportadora_id"/>
+                        </group>
+                        <group>
+                            <field name="tipo_implemento_id" invisible="tipo_componente != 'implemento'"/>
+                        </group>
+                    </group>
+                    <notebook invisible="tipo_componente != 'implemento'">
+                        <page string="Detalhes do Implemento" invisible="tipo_componente != 'implemento'">
+                            <group>
+                                <group>
+                                    <field name="carroceria_id"/>
+                                    <field name="capacidade_pbr1"/>
+                                </group>
+                                <group>
+                                    <field name="amarracao_id"/>
+                                    <field name="aperto_id"/>
+                                    <field name="lacres_padrao_qty"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+        <record id="marcacao_veiculo_list_view" model="ir.ui.view">
+            <field name="name">marcacao.veiculo.list</field>
+            <field name="model">marcacao.veiculo</field>
+            <field name="arch" type="xml">
+                <list string="Lista de Veículos">
+                    <field name="placa"/>
+                    <field name="tipo_componente"/>
+                    <field name="tipo_veiculo_geral_id"/> 
+                    <field name="eixos_qty"/> 
+                    <field name="transportadora_id"/>
+                    <field name="tipo_implemento_id" optional="hide"/>
+                    <field name="carroceria_id" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <menuitem id="menu_marcacao_root"
+              name="Marcação Logística"
+              sequence="100"
+              web_icon="custom_heineken_marcacao,static/description/icon.png"/> <menuitem id="menu_marcacao_registro_sub"
+              name="Marcações"
+              parent="menu_marcacao_root"
+              action="action_marcacao_registro"
+              sequence="10"/>
+
+    <menuitem id="menu_marcacao_configuracao" 
+              name="Configuração" 
+              parent="menu_marcacao_root" 
+              sequence="99"/>
+
+    <menuitem id="menu_marcacao_configuracao_veiculos" 
+              name="Configuração de Veículos" 
+              parent="menu_marcacao_configuracao" 
+              sequence="10"/>
+
+    <menuitem id="menu_marcacao_carroceria_tipo"
+              name="Tipos de Carroceria"
+              parent="menu_marcacao_configuracao_veiculos"
+              action="action_marcacao_carroceria_tipo"
+              sequence="10"/>
+
+    <menuitem id="menu_marcacao_amarracao_tipo"
+              name="Tipos de Amarração"
+              parent="menu_marcacao_configuracao_veiculos"
+              action="action_marcacao_amarracao_tipo"
+              sequence="20"/>
+
+    <menuitem id="menu_marcacao_aperto_tipo"
+              name="Tipos de Aperto"
+              parent="menu_marcacao_configuracao_veiculos"
+              action="action_marcacao_aperto_tipo"
+              sequence="30"/>
+
+    <menuitem id="menu_marcacao_veiculo_tipo"
+              name="Tipos de Implemento"
+              parent="menu_marcacao_configuracao_veiculos"
+              action="action_marcacao_veiculo_tipo"
+              sequence="40"/>
+
+    <menuitem id="menu_marcacao_veiculo"
+              name="Veículos"
+              parent="menu_marcacao_configuracao_veiculos"
+              action="action_marcacao_veiculo"
+              sequence="50"/>
+
+    <menuitem id="menu_marcacao_veiculo_geral"
+              name="Tipos Gerais de Veículo"
+              parent="menu_marcacao_configuracao_veiculos"
+              action="action_marcacao_tipo_veiculo_geral"
+              sequence="60"/>    
+    
+    </data>
+</odoo>

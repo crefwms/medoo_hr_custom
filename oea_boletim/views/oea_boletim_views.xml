@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oea_boletim_form_view" model="ir.ui.view">
+            <field name="name">oea.boletim.form</field>
+            <field name="model">oea.boletim</field>
+            <field name="arch" type="xml">
+                <form string="Boletim de Ocorrência">
+                    <header>
+                        <button name="action_confirm" string="Confirmar" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                        <button name="action_start_rework" string="Iniciar Retrabalho" type="object" class="oe_highlight" invisible="state != 'confirmed'" help="Muda o estado para Em Retrabalho e permite registrar as ações de retrabalho."/>
+                        <button name="action_done" string="Finalizar Boletim" type="object" class="oe_highlight" invisible="state not in ['confirmed', 'rework']"/>
+                        <button name="action_cancel" string="Cancelar" type="object" invisible="state not in ['draft', 'confirmed', 'rework']" confirm="Tem certeza que deseja cancelar este boletim?"/>
+                        <button name="action_draft" string="Voltar para Rascunho" type="object" invisible="state not in ['cancel', 'confirmed']"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,rework,done"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informações Gerais">
+                                <field name="data_abertura"/>
+                                <field name="tipo_ocorrencia"/>
+                                <field name="registrado_por_id" readonly="1"/>
+                                <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                                <field name="numero_nf"/>
+                                <field name="numero_dt_rg"/>
+                            </group>
+                            <group string="Detalhes da Carga e Veículo">
+                                <field name="tipo_veiculo" invisible="tipo_ocorrencia == 'avaria_interna'"/>
+		                        <field name="placa_cavalo" invisible="tipo_ocorrencia == 'avaria_interna' or tipo_veiculo in ['vuck', 'outro']"/>
+                                <field name="placa_carreta" invisible="tipo_ocorrencia == 'avaria_interna' or tipo_veiculo in ['vuck', 'outro']"/>
+                                <field name="motorista_id" options="{'no_create_edit': False, 'no_open': False}" invisible="tipo_ocorrencia == 'avaria_interna'"/>
+                                <field name="motorista_nome_texto_legado" readonly="1" invisible="not motorista_nome_texto_legado or tipo_ocorrencia == 'avaria_interna'"/>
+                                <field name="transportadora_id" options="{'no_create_edit': False, 'no_open': False}" invisible="tipo_ocorrencia == 'avaria_interna'"/>
+                                <field name="operador_interno_id" options="{'no_create_edit': True}" invisible="tipo_ocorrencia != 'avaria_interna'"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Detalhes da Ocorrência">
+                                <group>
+                                    <group>
+                                        <field name="produto_id" options="{'no_create_edit': True, 'no_open': False}"/>
+                                        <field name="quantidade_paletes_avariados"/>
+                                        <field name="avaria_transporte"/>
+                                    </group>
+                                    <group>
+                                        <field name="conferente_id" options="{'no_create_edit': True, 'no_open': False}"/>
+                                        <field name="responsavel_turno_id" options="{'no_create_edit': True, 'no_open': False}"/>
+                                    </group>
+                                </group>
+                                <group string="Descrição da Ocorrência/Avaria">
+                                     <field name="descricao_avaria" nolabel="1"/>
+                                </group>
+                                <group string="Fotos da Avaria">
+                                    <field name="foto_avaria1" widget="image" class="oe_avatar"/>
+                                    <field name="foto_avaria2" widget="image" class="oe_avatar"/>
+                                    <field name="foto_avaria3" widget="image" class="oe_avatar"/>
+                                </group>
+                                <group string="Documentação">
+                                    <field name="boletim_assinado" filename="boletim_assinado_filename"/>
+                                    <field name="boletim_assinado_filename" invisible="1"/>
+                                </group>
+                            </page>
+                            <page string="Dados do Retrabalho" name="page_retrabalho" invisible="state not in ['confirmed','rework', 'done']">
+                                <field name="retrabalho_ids">
+                                    <list editable="bottom" string="Linhas de Retrabalho">
+                                        <field name="houve_retrabalho"/>
+                                        <field name="etiqueta_palete"/> <field name="houve_retrabalho"/>
+                                        <field name="produto_original_id" options="{'no_create_edit': True, 'no_open': False}"/>
+                                        <field name="produto_substituto_id" options="{'no_create_edit': True, 'no_open': False}" column_invisible="parent.tipo_ocorrencia != 'avaria'"/>
+                                        <field name="quantidade_trocada"/>
+                                        <field name="unidade_medida_id" optional="show"/>
+                                        <field name="prazo_conclusao"/>
+                                        <field name="quantidade_pack_por_palete" optional="show"/>
+                                        <field name="responsavel_acao_id" options="{'no_create_edit': True, 'no_open': False}"/>
+                                        <field name="causa_identificada" optional="hide"/>
+                                        <field name="acoes_executadas" optional="hide"/>
+                                        <field name="laudo_tecnico" optional="hide"/>
+                                        <field name="plano_acao" optional="hide"/>
+                                        <field name="foto_retrabalho" widget="image" optional="hide"/>
+                                    </list>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="houve_retrabalho"/>
+                                                <field name="produto_original_id" options="{'no_create_edit': True, 'no_open': False}"/>
+                                                <field name="produto_substituto_id" options="{'no_create_edit': True, 'no_open': False}"/>
+                                                <field name="quantidade_trocada"/>
+                                                <field name="unidade_medida_id"/>
+                                            </group>
+                                            <group>
+                                                <field name="prazo_conclusao"/>
+                                                <field name="responsavel_acao_id" options="{'no_create_edit': True, 'no_open': False}"/>
+                                                <field name="quantidade_pack_por_palete"/>
+                                            </group>
+                                        </group>
+                                        <group string="Detalhes e Plano">
+                                            <field name="causa_identificada"/>
+                                            <field name="plano_acao"/>
+                                            <field name="acoes_executadas"/>
+                                            <field name="laudo_tecnico"/>
+                                        </group>
+                                        <group string="Evidência do Retrabalho">
+                                             <field name="foto_retrabalho" widget="image" class="oe_avatar"/>
+                                        </group>
+                                    </form>
+                                </field>
+                                <field name="houve_retrabalho_geral" invisible="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+    </record>
+
+    <record id="oea_boletim_tree_view" model="ir.ui.view">
+        <field name="name">oea.boletim.list</field>
+        <field name="model">oea.boletim</field>
+        <field name="arch" type="xml">
+            <list string="Boletins de Ocorrência" decoration-danger="state == 'cancel'" decoration-info="state == 'draft'" decoration-warning="state == 'confirmed' or state == 'rework'">
+                <field name="name"/>
+                <field name="data_abertura"/>
+                <field name="tipo_ocorrencia"/>
+                <field name="numero_nf" optional="show"/>
+                <field name="produto_id" optional="show"/>
+                <field name="motorista_id" optional="hide"/>
+                <field name="registrado_por_id" optional="show"/>
+                <field name="state"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oea_boletim_search_view" model="ir.ui.view">
+        <field name="name">oea.boletim.search</field>
+        <field name="model">oea.boletim</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Boletim">
+                <field name="name" string="Número"/>
+                <field name="numero_nf"/>
+                <field name="motorista_id"/>
+                <field name="produto_id"/>
+                <field name="tipo_ocorrencia"/>
+                <field name="state"/>
+                <separator/>
+                <filter string="Meus Boletins" name="my_boletins" domain="[('registrado_por_id', '=', uid)]"/>
+                <filter string="Rascunhos" name="draft_boletins" domain="[('state', '=', 'draft')]"/>
+                <filter string="Confirmados" name="confirmed_boletins" domain="[('state', '=', 'confirmed')]"/>
+                <group expand="0" string="Agrupar por...">
+                    <filter string="Tipo de Ocorrência" name="group_by_tipo_ocorrencia" context="{'group_by': 'tipo_ocorrencia'}"/>
+                    <filter string="Estado" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Registrado Por" name="group_by_user" context="{'group_by': 'registrado_por_id'}"/>
+                    <filter string="Data de Abertura" name="group_by_data" context="{'group_by': 'data_abertura:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="oea_boletim_action" model="ir.actions.act_window">
+        <field name="name">Boletins de Ocorrência OEA</field>
+        <field name="res_model">oea.boletim</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="oea_boletim_search_view"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nenhum boletim de ocorrência encontrado. Vamos registrar o primeiro!
+            </p><p>
+                Utilize este espaço para registrar todas as ocorrências relevantes para a
+                conformidade OEA, como avarias, sinistros, acidentes, etc.
+            </p>
+        </field>
+    </record>
+</odoo>

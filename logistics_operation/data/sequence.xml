@@ -1,0 +1,10 @@
+<odoo>
+    <data noupdate="1">
+        <record id="seq_logistics_operation" model="ir.sequence">
+            <field name="name">Sequência de Operação Logística</field>
+            <field name="code">logistics.operation.sequence</field>
+            <field name="prefix">OPE/</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>

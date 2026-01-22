@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_termo_responsabilidade_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <h2 class="mt-4 text-center">TERMO DE RESPONSABILIDADE</h2>
+                        
+                        <p class="mt-5">
+                            Eu, <strong t-field="doc.usuario_id.name"/>,
+                            portador do CPF/CNPJ <strong t-field="doc.usuario_id.vat"/>,
+                            do departamento de <strong t-field="doc.department_id.name"/>,
+                            declaro para os devidos fins que recebi da empresa o equipamento
+                            descrito abaixo, em perfeitas condições de uso e funcionamento,
+                            para o exercício de minhas funções.
+                        </p>
+                        
+                        <h4 class="mt-5">Dados do Equipamento</h4>
+                        <table class="table table-sm table-bordered">
+                            <tr>
+                                <td><strong>Ativo:</strong></td>
+                                <td><span t-field="doc.name"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tipo:</strong></td>
+                                <td><span t-field="doc.tipo_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Número de Série:</strong></td>
+                                <td><span t-field="doc.numero_serie"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sistema Operacional:</strong></td>
+                                <td><span t-field="doc.sistema_operacional"/></td>
+                            </tr>
+                        </table>
+                        
+                        <p class="mt-4">
+                            Comprometo-me a zelar pela guarda, conservação e correto uso do
+                            equipamento, utilizando-o exclusivamente para fins profissionais.
+                            Estou ciente de que deverei ressarcir a empresa por quaisquer danos
+                            causados por negligência, mau uso ou extravio.
+                        </p>
+                        
+                        <div class="row mt-5 pt-5">
+                            <div class="col-6 text-center">
+                                <p>_________________________________________</p>
+                                <p><span t-field="doc.usuario_id.name"/></p>
+                                <p>(Funcionário)</p>
+                            </div>
+                            <div class="col-6 text-center">
+                            <div t-if="doc.responsavel_entrega_id">
+                                <p>_________________________________________</p>
+                                <p><span t-field="doc.responsavel_entrega_id.name"/></p>
+                                <p>(<span t-field="doc.responsavel_entrega_id.job_title"/>)</p>
+                            </div>
+                            <div t-else="">
+                                <p>_________________________________________</p>
+                                <p><span t-field="doc.company_id.name"/></p>
+                                <p>(Empresa)</p>
+                            </div>
+                        </div>
+                        </div>
+
+                        <p class="text-center mt-5">Sorocaba, <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d de %B de %Y')"/>.</p>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_training_certificate" model="ir.actions.report">
+        <field name="name">Certificado de Participação</field>
+        <field name="model">spm.training.record</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">oea_training_management.report_training_certificate_template</field>
+        <field name="report_file">oea_training_management.report_training_certificate_template</field>
+        <field name="print_report_name">(object.course_id.name or 'Certificados').replace('/', '') + '.pdf'</field>
+        <field name="binding_model_id" ref="model_spm_training_record"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_training_attendance" model="ir.actions.report">
+        <field name="name">Lista de Presença</field>
+        <field name="model">spm.training.record</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">oea_training_management.report_training_attendance_template</field>
+        <field name="report_file">oea_training_management.report_training_attendance_template</field>
+        <field name="print_report_name">(object.course_id.name or 'Lista').replace('/', '') + ' - ' + object.date_done.strftime('%d-%m-%Y')</field>
+        <field name="binding_model_id" ref="model_spm_training_record"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

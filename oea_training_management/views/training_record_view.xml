@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spm_training_record_view_list" model="ir.ui.view">
+        <field name="name">spm.training.record.list</field>
+        <field name="model">spm.training.record</field>
+        <field name="arch" type="xml">
+            <list string="Eventos de Treinamento">
+                <field name="name"/>
+                <field name="date_done"/>
+                <field name="instructor_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="spm_training_record_view_form" model="ir.ui.view">
+        <field name="name">spm.training.record.form</field>
+        <field name="model">spm.training.record</field>
+        <field name="priority" eval="1"/>
+        <field name="arch" type="xml">
+            <form string="Evento de Treinamento">
+                <header>
+                    <button name="action_mark_as_done" string="Marcar como Realizado" type="object" class="btn-primary"/>
+                    <button name="action_print_attendance_list" string="Imprimir Lista de Presença" type="object" class="btn-secondary"/>
+                    <button name="action_print_certificates" string="Imprimir Certificados" type="object" class="btn-primary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="scheduled,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        
+                         </div>
+
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="course_id"/>
+                            <field name="instructor_id"/>
+                            <field name="matrix_id" string="Origem (Matriz)"/>
+                        </group>
+                        <group>
+                            <field name="date_done"/>
+                            <field name="next_due_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Participantes">
+                            <field name="attendee_ids" widget="many2many" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="job_id"/>
+                                    <field name="department_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Detalhes e Evidências">
+                             <group>
+                                <field name="duration"/>
+                                <separator string="Anotações Internas"/>
+                                <field name="notes" nolabel="1"/>
+                             </group>
+                             <separator string="Conteúdo Programático Aplicado"/>
+                             <field name="content_delivered" nolabel="1"/>
+                             <separator string="Anexos (OEA)"/>
+                             <group>
+                                <field name="attendance_list_attachment" string="Lista de Presença (Externa)"/>
+                                <field name="online_screenshot_attachment" string="Print (Online)"/>
+                                <field name="certificate_attachment" string="Certificado (Externo)"/>
+                             </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

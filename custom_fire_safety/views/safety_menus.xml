@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =================================================================== -->
+    <!--          AÇÕES (FILTROS INTELIGENTES) PARA OS ALERTAS               -->
+    <!-- =================================================================== -->
+
+    <!-- Ação para mostrar equipamentos com VENCIMENTO DE CARGA nos próximos 30 dias -->
+    <record id="action_equipment_expiring_charge" model="ir.actions.act_window">
+        <field name="name">Vencimento de Carga (Próximos 30 dias)</field>
+        <field name="res_model">fire.safety.equipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[
+            ('state', '=', 'operational'),
+            ('next_charge_date', '>=', context_today().strftime('%Y-%m-%d')),
+            ('next_charge_date', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))
+        ]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nenhum equipamento com vencimento de carga nos próximos 30 dias. Tudo em ordem!
+            </p>
+        </field>
+    </record>
+
+    <!-- Ação para mostrar equipamentos com VENCIMENTO DE TESTE HIDROSTÁTICO nos próximos 90 dias -->
+    <record id="action_equipment_expiring_hydro_test" model="ir.actions.act_window">
+        <field name="name">Vencimento de Teste Hidrostático (Próximos 90 dias)</field>
+        <field name="res_model">fire.safety.equipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[
+            ('state', '=', 'operational'),
+            ('next_hydro_test_date', '>=', context_today().strftime('%Y-%m-%d')),
+            ('next_hydro_test_date', '&lt;=', (context_today() + relativedelta(days=90)).strftime('%Y-%m-%d'))
+        ]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nenhum equipamento com vencimento de teste hidrostático nos próximos 90 dias.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- =================================================================== -->
+    <!--                MENUS PARA ACESSAR OS ALERTAS E CONTROLES            -->
+    <!-- =================================================================== -->
+
+    <!-- Menu "Pai" para agrupar as funcionalidades operacionais -->
+    <menuitem 
+        id="menu_safety_operational_root"
+        name="Segurança Operacional"
+        parent="custom_avcb.menu_avcb_root"
+        sequence="10"/>
+
+    <!-- Menu para Pontos de Segurança -->
+    <menuitem
+        id="menu_safety_point"
+        name="Pontos de Segurança"
+        parent="menu_safety_operational_root"
+        action="action_safety_point"
+        sequence="10"/>
+
+    <!-- Menu para Equipamentos (lista completa) -->
+    <menuitem
+        id="menu_fire_safety_equipment"
+        name="Equipamentos"
+        parent="menu_safety_operational_root"
+        action="action_fire_safety_equipment"
+        sequence="20"/>
+    
+    <!-- Novo Menu "Pai" para os Alertas -->
+    <menuitem
+        id="menu_safety_alerts_root"
+        name="Alertas e Controle"
+        parent="custom_avcb.menu_avcb_root"
+        sequence="20"/>
+
+    <!-- Menu que chama a ação de Vencimento de Carga -->
+    <menuitem
+        id="menu_alert_expiring_charge"
+        name="Vencimento de Carga"
+        parent="menu_safety_alerts_root"
+        action="action_equipment_expiring_charge"
+        sequence="10"/>
+
+    <!-- Menu que chama a ação de Vencimento de Teste Hidrostático -->
+    <menuitem
+        id="menu_alert_expiring_hydro_test"
+        name="Vencimento de Teste Hidrostático"
+        parent="menu_safety_alerts_root"
+        action="action_equipment_expiring_hydro_test"
+        sequence="20"/>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="oea_boletim_root_menu"
+        name="Gestão Operação"
+        sequence="10"
+        web_icon="oea_boletim,static/description/icon.png" />
+
+    <menuitem
+        id="oea_boletim_ocorrencias_menu"
+        name="Boletins de Ocorrência"
+        parent="oea_boletim_root_menu"
+        action="oea_boletim_action"
+        sequence="10"
+    />
+        <menuitem
+        id="oea_boletim_retrabalho_lines_menu"
+        name="Linhas de Retrabalho"
+        parent="oea_boletim_root_menu"
+        action="oea_boletim_retrabalho_action"
+        sequence="20"
+    />
+</odoo>

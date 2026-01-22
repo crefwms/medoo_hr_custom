@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_meu_diario_viagem,meu_diario_viagem_access,model_meu_diario_viagem,base.group_user,1,1,1,1
+access_meu_diario_lembranca,meu_diario_lembranca_access,model_meu_diario_lembranca,base.group_user,1,1,1,1

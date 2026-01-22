@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+       <record id="ativo_hardware_view_form" model="ir.ui.view">
+            <field name="name">ativo.hardware.form</field>
+            <field name="model">ativo.hardware</field>
+            <field name="arch" type="xml">
+                <form string="Equipamento">
+                    <header>
+                        <button name="set_em_uso" string="Colocar em Uso" type="object" class="oe_highlight" invisible="state != 'em_estoque'"/>
+                        <button name="set_em_reparo" string="Enviar para Reparo" type="object" invisible="state != 'em_uso'"/>
+                        <button name="set_em_estoque" string="Devolver ao Estoque" type="object" invisible="state != 'em_reparo'"/>
+                        <button name="set_aposentado" string="Aposentar Ativo" type="object" invisible="state == 'aposentado'" confirmation="Você tem certeza que deseja aposentar este ativo? Esta ação não pode ser desfeita facilmente."/>
+                        <field name="state" widget="statusbar" statusbar_visible="em_estoque,em_uso,em_reparo,aposentado"/>
+                    </header>
+                    <sheet class="o_form_sheet_bg">
+                        <div class="oe_button_box" name="button_box">
+                            <!-- Botões de ação adicionais podem ser colocados aqui, como no product_view.xml -->
+                        </div>
+                        <field name="foto_ativo_1920" widget="image" class="oe_avatar" options="{'preview_image': 'foto_ativo_128'}"/>
+                        <div class="oe_title">
+                            <label for="name" string="Equipamento"/>
+                            <h1>
+                                <field name="name" placeholder="Ex: NOTE-MKT-001"/>
+                            </h1>
+                            <h2>
+                                <field name="tipo_id" placeholder="Tipo de Ativo..." options="{'no_create': True}"/>
+                            </h2>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="modelo_ativo"/>
+                                <field name="usuario_id"/>
+                                <field name="department_id"/>
+                                <field name="responsavel_entrega_id"/>
+                                <field name="numero_serie"/>
+                            </group>
+                            <group>
+                                <field name="sistema_operacional"/>
+                                <field name="licenca_so"/>
+                                <field name="data_compra"/>
+                                <field name="show_mobile_fields" invisible="1"/>
+                                <field name="mac_number"/>
+                                <field name="imei_number"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Licenças de Software">
+                                <field name="licencas_ids"/>
+                            </page>
+                            <page string="Notas Internas">
+                                <field name="notes" placeholder="Adicione qualquer observação relevante sobre o ativo aqui..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="ativo_hardware_view_kanban" model="ir.ui.view">
+            <field name="name">ativo.hardware.kanban</field>
+            <field name="model">ativo.hardware</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state" class="o_kanban_small_column" quick_create="false">
+                    <field name="state"/>
+                    <field name="name"/>
+                    <field name="usuario_id"/>
+                    <field name="tipo_id"/>
+                    <field name="modelo_ativo"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_global_click o_kanban_record_has_image_fill">
+                                <div class="o_kanban_record_top mb-2">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <div class="o_kanban_record_subtitle">
+                                        <field name="tipo_id"/>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <div t-if="record.modelo_ativo.value">
+                                        <small><strong>Modelo:</strong> <field name="modelo_ativo"/></small><br/>
+                                    </div>
+                                    <div t-if="record.usuario_id.value">
+                                        <small><strong>Usuário:</strong> <field name="usuario_id"/></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="ativo_hardware_view_search" model="ir.ui.view">
+            <field name="name">ativo.hardware.search</field>
+            <field name="model">ativo.hardware</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Equipamentos">
+                    <field name="name" string="Equipamento" 
+                        filter_domain="['|', '|', ('name', 'ilike', self), ('numero_serie', 'ilike', self), ('modelo_ativo', 'ilike', self)]"/>
+                    
+                    <field name="usuario_id" string="Usuário"/>
+                    <field name="department_id" string="Departamento"/>
+                    <field name="tipo_id" string="Tipo"/>
+
+                    <separator/>
+
+                    <filter string="🟢 Em Uso" name="filter_em_uso" domain="[('state', '=', 'em_uso')]"/>
+                    <filter string="📦 Em Estoque" name="filter_em_estoque" domain="[('state', '=', 'em_estoque')]"/>
+                    <filter string="🔧 Em Reparo" name="filter_em_reparo" domain="[('state', '=', 'em_reparo')]"/>
+                    <filter string="🚫 Aposentado" name="filter_aposentado" domain="[('state', '=', 'aposentado')]"/>
+
+                    <separator/>
+                    
+                    <group expand="0" string="Agrupar Por">
+                        <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                        <filter string="Tipo de Ativo" name="group_by_tipo" context="{'group_by': 'tipo_id'}"/>
+                        <filter string="Departamento" name="group_by_department" context="{'group_by': 'department_id'}"/>
+                        <filter string="Usuário" name="group_by_usuario" context="{'group_by': 'usuario_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_ativo_hardware" model="ir.actions.act_window">
+            <field name="name">Equipamentos</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">ativo.hardware</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="search_view_id" ref="ativo_hardware_view_search"/>
+            <field name="context">{'search_default_filter_em_uso': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Nenhum equipamento cadastrado ainda.
+                </p>
+                <p>
+                    Clique no botão "Criar" para adicionar seu primeiro equipamento ao sistema.
+                </p>
+            </field>
+        </record>
+
+        <!-- Views de Licença otimizadas -->
+        <record id="ativo_licenca_view_form" model="ir.ui.view">
+            <field name="name">ativo.licenca.form</field>
+            <field name="model">ativo.licenca</field>
+            <field name="arch" type="xml">
+                <form string="Licença de Software">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Ex: Microsoft Windows 11 Pro"/></h1>
+                            <h2><field name="tipo_id" placeholder="Tipo de Licença..."/></h2>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="licenca_key" password="True"/>
+                                <field name="data_expiracao"/>
+                            </group>
+                            <group>
+                                <field name="total_ativacoes"/>
+                                <field name="ativacoes_usadas" readonly="1"/>
+                                <field name="ativacoes_disponiveis" readonly="1" decoration-success="ativacoes_disponiveis > 0" decoration-danger="ativacoes_disponiveis == 0"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="💻 Equipamentos Vinculados">
+                                <field name="hardware_ids"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+            
+        <record id="ativo_licenca_view_list" model="ir.ui.view">
+            <field name="name">ativo.licenca.list</field>
+            <field name="model">ativo.licenca</field>
+            <field name="arch" type="xml">
+                <list string="Licenças de Software">
+                    <field name="name" string="Nome da Licença"/>
+                    <field name="tipo_id" string="Tipo"/>
+                    <field name="total_ativacoes" string="Total Ativações"/>
+                    <field name="data_expiracao" string="Expira em" 
+                        decoration-warning="data_expiracao and data_expiracao &lt; (context_today() + datetime.timedelta(days=30))"
+                        decoration-danger="data_expiracao and data_expiracao &lt; context_today()"/>
+                </list>
+            </field>
+        </record>
+        
+        <record id="action_ativo_licenca" model="ir.actions.act_window">
+            <field name="name">Licenças de Software</field>
+            <field name="res_model">ativo.licenca</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Nenhuma licença cadastrada ainda.
+                </p>
+                <p>
+                    Clique no botão "Criar" para adicionar sua primeira licença.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Views dos tipos permanecem similares mas com melhor organização -->
+        <record id="ativo_hardware_tipo_view_list" model="ir.ui.view">
+            <field name="name">ativo.hardware.tipo.list</field>
+            <field name="model">ativo.hardware.tipo</field>
+            <field name="arch" type="xml">
+                <list string="Tipos de Equipamento" editable="bottom">
+                    <field name="name" string="Nome do Tipo"/>
+                    <field name="description" string="Descrição"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ativo_licenca_tipo_view_list" model="ir.ui.view">
+            <field name="name">ativo.licenca.tipo.list</field>
+            <field name="model">ativo.licenca.tipo</field>
+            <field name="arch" type="xml">
+                <list string="Tipos de Licença" editable="bottom">
+                    <field name="name" string="Nome do Tipo"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_ativo_hardware_tipo" model="ir.actions.act_window">
+            <field name="name">Tipos de Equipamento</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">ativo.hardware.tipo</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Clique para criar o primeiro Tipo de Equipamento.
+                </p>
+                <p>
+                    Exemplos: Notebook, PC, Servidor, Impressora, etc.
+                </p>
+            </field>
+        </record>
+
+        <record id="action_ativo_licenca_tipo" model="ir.actions.act_window">
+            <field name="name">Tipos de Licença</field>
+            <field name="res_model">ativo.licenca.tipo</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Clique para criar o primeiro Tipo de Licença.
+                </p>
+                <p>
+                    Exemplos: Sistema Operacional, Antivírus, Office, etc.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu structure -->
+        <menuitem id="menu_controle_ativos_root" name=" 🖥️TI - Gestão de Ativos" sequence="10"/>
+        <menuitem id="menu_ativo_hardware" name="💻Equipamentos" parent="menu_controle_ativos_root" action="action_ativo_hardware" sequence="1"/>
+        <menuitem id="menu_ativo_licenca" name="🖋️ Licenças de Software" parent="menu_controle_ativos_root" action="action_ativo_licenca" sequence="2"/>
+        <menuitem id="menu_controle_ativos_config" name="⚙️ Configurações" parent="menu_controle_ativos_root" sequence="99"/>
+        <menuitem id="menu_ativo_hardware_tipo" name="⌨️ Tipos de Equipamento" parent="menu_controle_ativos_config" action="action_ativo_hardware_tipo" sequence="1"/> 
+        <menuitem id="menu_ativo_licenca_tipo" name="📝Tipos de Licença" parent="menu_controle_ativos_config" action="action_ativo_licenca_tipo" sequence="2"/>
+
+        <!-- Report -->      
+        <record id="action_report_termo_responsabilidade" model="ir.actions.report">
+            <field name="name">Termo de Responsabilidade</field>
+            <field name="model">ativo.hardware</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">controle_ativos.report_termo_responsabilidade_template</field>
+            <field name="report_file">controle_ativos.report_termo_responsabilidade_template</field>
+            <field name="binding_model_id" ref="model_ativo_hardware"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

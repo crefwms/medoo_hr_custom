@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spm_employee_training_line_view_list" model="ir.ui.view">
+        <field name="name">spm.employee.training.line.list</field>
+        <field name="model">spm.employee.training.line</field>
+        <field name="arch" type="xml">
+            <list string="Histórico de Treinamentos" create="false" edit="false">
+                <field name="employee_id"/>
+                <field name="course_id"/>
+                <field name="date_done"/>
+                <field name="next_due_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="spm_employee_training_line_view_form" model="ir.ui.view">
+        <field name="name">spm.employee.training.line.form</field>
+        <field name="model">spm.employee.training.line</field>
+        <field name="arch" type="xml">
+            <form string="Detalhe do Histórico" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="course_id"/>
+                        <field name="date_done"/>
+                        <field name="next_due_date"/>
+                        <field name="training_record_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="spm_employee_training_line_view_search" model="ir.ui.view">
+        <field name="name">spm.employee.training.line.search</field>
+        <field name="model">spm.employee.training.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="course_id"/>
+                <group expand="0" string="Agrupar por...">
+                    <filter name="group_by_employee" string="Funcionário" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_by_course" string="Curso" context="{'group_by': 'course_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

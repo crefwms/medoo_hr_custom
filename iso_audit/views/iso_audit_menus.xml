@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem
+            id="iso_audit_root_menu"
+            name="Auditorias"
+            parent="iso_base.iso_root_menu"
+            sequence="40"/>
+
+        <menuitem
+            id="iso_audit_plan_menu"
+            name="Planos Anuais"
+            parent="iso_audit_root_menu"
+            action="iso_audit_plan_action"
+            sequence="10"/>
+
+        <menuitem
+            id="iso_audit_menu"
+            name="Auditorias"
+            parent="iso_audit_root_menu"
+            action="iso_audit_action"
+            sequence="20"/>
+
+    </data>
+</odoo>

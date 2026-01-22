@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_inherit_oea_integration" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.oea.integration</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Integração e OEA" name="oea_integration_tab">
+                    <group string="Status de Integração">
+                        <field name="x_integration_ids" nolabel="1">
+                            <list editable="bottom">
+                                <field name="type"/>
+                                <field name="date_completed"/>
+                                <field name="x_code_of_conduct_signed"/>
+                                <field name="x_whistleblowing_oriented"/>
+                                <field name="x_signed_term_pdf" widget="binary" filename="x_signed_term_filename"/>
+                                <field name="x_signed_term_filename" column_invisible="True"/>
+                            </list>
+                        </field>
+                    </group>
+                    <group string="Protocolo de Desligamento (Requisito 6.6)" name="departure_oea">
+                        <group>
+                            <field name="x_it_access_revoked"/>
+                            <field name="x_physical_access_revoked"/>
+                        </group>
+                        <group>
+                            <field name="x_departure_checklist_completed" string="Checklist de Bens Devolvidos"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

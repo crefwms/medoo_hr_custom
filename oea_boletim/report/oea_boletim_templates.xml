@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_boletim_ocorrencia_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout"> <div class="page">
+                        <div class="oe_structure"/>
+                        <h2>Boletim de Ocorrência - <span t-field="doc.company_id.name"/></h2>
+                        <br/>
+
+                        <table class="table table-sm table-bordered">
+                            <tr>
+                                <th style="width: 25%;">Número do Boletim:</th>
+                                <td style="width: 25%;"><span t-field="doc.name"/></td>
+                                <th style="width: 25%;">Data de Abertura:</th>
+                                <td style="width: 25%;"><span t-field="doc.data_abertura" t-options='{"widget": "datetime"}'/></td>
+                            </tr>
+                            <tr>
+                                <th>Tipo de Ocorrência:</th>
+                                <td><span t-field="doc.tipo_ocorrencia"/></td>
+                                <th>Registrado por:</th>
+                                <td><span t-field="doc.registrado_por_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <th style="width: 25%;">Número da NF:</th>
+                                <td style="width: 25%;"><span t-field="doc.numero_nf"/></td>
+                                <th style="width: 25%;">Número DT/RG:</th>
+                                <td style="width: 25%;"><span t-field="doc.numero_dt_rg"/></td>
+                            </tr>
+                        </table>
+
+                        <t t-if="doc.tipo_ocorrencia != 'avaria_interna'">
+                            <h4>Detalhes da Carga e Veículo Externo</h4>
+                            <table class="table table-sm table-bordered">
+                                <tr>
+                                    <th>Nome do Motorista:</th>
+                                    <td>
+                                        <span t-field="doc.motorista_id.name"/>
+                                        <span t-if="doc.motorista_nome_texto_legado"> (<t t-esc="doc.motorista_nome_texto_legado"/>)</span>
+                                    </td>
+                                    <th>Tipo de Veículo:</th>
+                                    <td><span t-field="doc.tipo_veiculo"/></td>
+                                </tr>
+                                <tr t-if="doc.tipo_veiculo not in ['vuck', 'outro']">
+                                    <th>Placa Cavalo:</th>
+                                    <td><span t-field="doc.placa_cavalo"/></td>
+                                    <th>Placa Carreta:</th>
+                                    <td><span t-field="doc.placa_carreta"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Transportadora:</th>
+                                    <td colspan="3"><span t-field="doc.transportadora_id.name"/></td>
+                                </tr>
+                            </table>
+                        </t>
+
+                        <t t-if="doc.tipo_ocorrencia == 'avaria_interna'">
+                            <h4>Detalhes da Movimentação Interna</h4>
+                            <table class="table table-sm table-bordered">
+                                <tr>
+                                    <th style="width: 25%;">Operador Interno:</th>
+                                    <td style="width: 75%;"><span t-field="doc.operador_interno_id.name"/></td>
+                                </tr>
+                                </table>
+                        </t>
+
+                        <h4>Detalhes da Ocorrência</h4>
+                        <table class="table table-sm table-bordered">
+                            <tr>
+                                <th style="width: 25%;">Produto Principal Avariado:</th>
+                                <td style="width: 75%;" colspan="3"><span t-field="doc.produto_id.display_name"/></td>
+                            </tr>
+                            <tr>
+                                <th>Qtd. Paletes Avariados:</th>
+                                <td><span t-field="doc.quantidade_paletes_avariados"/></td>
+                                <th>Avaria no Transporte?</th>
+                                <td>
+                                    <span t-if="doc.avaria_transporte">Sim</span>
+                                    <span t-if="not doc.avaria_transporte">Não</span>
+                                </td>
+                            </tr>
+                             <tr>
+                                <th>Conferente:</th>
+                                <td><span t-field="doc.conferente_id.name"/></td>
+                                <th>Responsável pelo Turno:</th>
+                                <td><span t-field="doc.responsavel_turno_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <th colspan="4">Descrição da Ocorrência/Avaria:</th>
+                            </tr>
+                            <tr>
+                                <td colspan="4"><p style="white-space: pre-line;"><span t-field="doc.descricao_avaria"/></p></td>
+                            </tr>
+                        </table>
+
+                        <h4>Evidências Fotográficas da Avaria</h4>
+                        <div class="row">
+                            <div class="col-4 text-center" t-if="doc.foto_avaria1">
+                                <p>Foto 1:</p>
+                                <img t-att-src="image_data_uri(doc.foto_avaria1)" style="max-height: 200px; max-width: 100%;" alt="Foto Avaria 1"/>
+                            </div>
+                            <div class="col-4 text-center" t-if="doc.foto_avaria2">
+                                <p>Foto 2:</p>
+                                <img t-att-src="image_data_uri(doc.foto_avaria2)" style="max-height: 200px; max-width: 100%;" alt="Foto Avaria 2"/>
+                            </div>
+                            <div class="col-4 text-center" t-if="doc.foto_avaria3">
+                                <p>Foto 3:</p>
+                                <img t-att-src="image_data_uri(doc.foto_avaria3)" style="max-height: 200px; max-width: 100%;" alt="Foto Avaria 3"/>
+                            </div>
+                        </div>
+                        <div t-if="not doc.foto_avaria1 and not doc.foto_avaria2 and not doc.foto_avaria3">
+                            <p>Nenhuma foto da avaria registrada.</p>
+                        </div>
+
+                        <br/><br/><br/>
+                        <div style="page-break-inside: avoid;">
+                            <h4>Assinaturas</h4>
+                            <table class="table table-borderless" style="width: 100%;">
+                                <tr>
+                                    <td style="width: 45%; text-align: center; padding-top: 40px;">
+                                        _________________________________________<br/>
+                                        <span t-field="doc.registrado_por_id.name"/><br/>
+                                        (Registrado Por)
+                                    </td>
+                                    <td style="width: 10%;"></td>
+                                    <td style="width: 45%; text-align: center; padding-top: 40px;">
+                                        _________________________________________<br/>
+                                        <span t-if="doc.responsavel_turno_id" t-field="doc.responsavel_turno_id.name"/><br/>
+                                        (Responsável pelo Turno)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 45%; text-align: center; padding-top: 40px;">
+                                        _________________________________________<br/>
+                                        <span t-if="doc.conferente_id" t-field="doc.conferente_id.name"/><br/>
+                                        (Conferente)
+                                    </td>
+                                    <td style="width: 10%;"></td>
+                                    <td style="width: 45%; text-align: center; padding-top: 40px;">
+                                        _________________________________________<br/>
+                                        <t t-if="doc.tipo_ocorrencia != 'avaria_interna'">(Motorista - se aplicável)</t>
+                                        <t t-if="doc.tipo_ocorrencia == 'avaria_interna'">
+                                            <span t-if="doc.operador_interno_id" t-field="doc.operador_interno_id.name"/><br/>
+                                            (Operador Interno)
+                                        </t>
+                                        <t t-if="doc.tipo_ocorrencia == 'avaria_interna' and not doc.operador_interno_id">
+                                            (Operador Interno - se aplicável)
+                                        </t>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="oe_structure"/>
+                    </div> </t>
+            </t>
+        </t>
+    </template>
+</odoo>

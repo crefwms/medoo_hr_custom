@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Visão em Lista (List View para Odoo 18) -->
+    <record id="view_avcb_processo_list" model="ir.ui.view">
+        <field name="name">avcb.processo.list</field>
+        <field name="model">avcb.processo</field>
+        <field name="arch" type="xml">
+            <list string="Processos AVCB">
+                <field name="name"/>
+                <field name="data_validade"/>
+                <field name="dias_para_vencer"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'renewing'" decoration-danger="state == 'expired'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Visão em Formulário (Form View) -->
+    <record id="view_avcb_processo_form" model="ir.ui.view">
+        <field name="name">avcb.processo.form</field>
+        <field name="model">avcb.processo</field>
+        <field name="arch" type="xml">
+            <form string="Processo AVCB">
+                <!-- O NOVO HEADER COM OS BOTÕES DE AÇÃO -->
+                <header>
+                    <button name="action_activate" string="Ativar" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_set_renewing" string="Iniciar Renovação" type="object" class="oe_highlight" invisible="state != 'active'"/>
+                    <button name="action_set_expired" string="Marcar como Expirado" type="object" invisible="state not in ['active', 'renewing']"/>
+                    <button name="action_reset_to_draft" string="Resetar para Rascunho" type="object" invisible="state not in ['expired', 'active']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,renewing,expired"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-shield">
+                            <field name="equipment_count" widget="statinfo" string="Equipamentos"/>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-map-marker">
+                            <field name="point_count" widget="statinfo" string="Pontos"/>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-exclamation-triangle" invisible="unprotected_points_count == 0">
+                            <field name="unprotected_points_count" widget="statinfo" string="Pontos Vazios"/>
+                        </button>
+                    </div>
+                    <h1><field name="name" readonly="1"/></h1>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="data_emissao"/>
+                        </group>
+                        <group>
+                            <field name="data_validade"/>
+                            <field name="dias_para_vencer" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <!-- O Chatter para histórico e agendamento de atividades -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Ação de Janela (Window Action) -->
+    <record id="action_avcb_processo" model="ir.actions.act_window">
+        <field name="name">Processos AVCB</field>
+        <field name="res_model">avcb.processo</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu Principal e Submenu -->
+    <menuitem 
+        id="menu_avcb_root"
+        name="Gestão AVCB"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_avcb_processo"
+        name="Processos"
+        parent="menu_avcb_root"
+        action="action_avcb_processo"
+        sequence="1"/>
+</odoo>

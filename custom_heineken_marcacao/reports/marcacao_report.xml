@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="action_report_marcacao"  model="marcacao.registro"
+            string="Imprimir Marcação"
+            report_type="qweb-pdf"
+            name="custom_heineken_marcacao.report_marcacao_document"
+            file="custom_heineken_marcacao.report_marcacao_document"
+            print_report_name="(object.name)"
+        />
+
+        <template id="report_marcacao_document">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <style>
+                                .qr-code-box {
+                                    position: absolute;
+                                    top: 10mm;
+                                    right: 10mm;
+                                    width: 40mm;
+                                    height: 40mm;
+                                    border: 1px solid #ccc;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    text-align: center;
+                                    font-size: 8px;
+                                }
+                                .qr-code-box img {
+                                    max-width: 35mm;
+                                    max-height: 35mm;
+                                }
+                                .header-details {
+                                    margin-bottom: 20mm;
+                                }
+                                .section-title {
+                                    font-weight: bold;
+                                    margin-top: 10px;
+                                    margin-bottom: 5px;
+                                    border-bottom: 1px solid #eee;
+                                }
+                                table.info-table {
+                                    width: 100%;
+                                    border-collapse: collapse;
+                                    margin-bottom: 15px;
+                                }
+                                table.info-table td {
+                                    padding: 5px;
+                                    vertical-align: top;
+                                }
+                                table.info-table td.label {
+                                    font-weight: bold;
+                                    width: 30%; /* Ajuste a largura conforme necessário */
+                                }
+                            </style>
+
+                            <div class="qr-code-box">
+                                <img t-if="o.qr_code_image" t-attf-src="data:image/png;base64,{{o.qr_code_image}}"/>
+                                <t t-else="">
+                                    <span>QR Code não disponível</span>
+                                </t>
+                            </div>
+
+                            <div class="header-details">
+                                <h2>Marcação de Veículo: <span t-field="o.name"/></h2>
+                                <p>Data de Chegada: <span t-field="o.data_chegada"/></p>
+                                <p>Status: <span t-field="o.state"/></p>
+                            </div>
+
+                            <h3 class="section-title">Informações Gerais</h3>
+                            <table class="info-table">
+                                <tr>
+                                    <td class="label">Motorista:</td>
+                                    <td><span t-field="o.motorista_id.name"/></td>
+                                    <td class="label">Transportadora:</td>
+                                    <td><span t-field="o.transportadora_id.name"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Local de Operação:</td>
+                                    <td><span t-field="o.location_id.display_name"/></td>
+                                    <td class="label">Tipo de Frete:</td>
+                                    <td><span t-field="o.tipo_frete"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Operação Principal:</td>
+                                    <td><span t-field="o.tipo_operacao_principal"/></td>
+                                    <t t-if="o.tipo_operacao_principal in ['in', 'inout']">
+                                        <td class="label">Operação Inbound:</td>
+                                        <td><span t-field="o.tipo_operacao_inbound"/></td>
+                                    </t>
+                                    <t t-if="o.tipo_operacao_principal in ['out', 'inout']">
+                                        <td class="label">Operação Outbound:</td>
+                                        <td><span t-field="o.tipo_operacao_outbound"/></td>
+                                    </t>
+                                </tr>
+                            </table>
+
+                            <h3 class="section-title">Detalhes do Veículo</h3>
+                            <table class="info-table">
+                                <tr>
+                                    <td class="label">Cavalo Mecânico:</td>
+                                    <td><span t-field="o.veiculo_cavalo_id.placa"/> (<span t-field="o.veiculo_cavalo_id.tipo_veiculo_geral_id.name"/> - <span t-field="o.veiculo_cavalo_id.eixos_qty"/> eixos)</td>
+                                    <td class="label">Implemento:</td>
+                                    <td>
+                                        <t t-if="o.veiculo_implemento_id">
+                                            <span t-field="o.veiculo_implemento_id.placa"/> (<span t-field="o.veiculo_implemento_id.tipo_veiculo_geral_id.name"/> - <span t-field="o.veiculo_implemento_id.eixos_qty"/> eixos)
+                                        </t>
+                                        <t t-else="">
+                                            <span>Nenhum</span>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Tipo de Carroceria:</td>
+                                    <td><span t-field="o.carroceria_id.name"/></td>
+                                    <td class="label">Total de Eixos (Pedágio):</td>
+                                    <td><span t-field="o.total_eixos"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Capacidade PBR1:</td>
+                                    <td><span t-field="o.capacidade_pbr1"/></td>
+                                    <td class="label">Qtd. Lacres Padrão:</td>
+                                    <td><span t-field="o.lacres_padrao_qty"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Tipo de Amarração:</td>
+                                    <td><span t-field="o.amarracao_id.name"/></td>
+                                    <td class="label">Tipo de Aperto:</td>
+                                    <td><span t-field="o.aperto_id.name"/></td>
+                                </tr>
+                            </table>
+
+                            <h3 class="section-title">Outras Informações</h3>
+                            <table class="info-table">
+                                <tr>
+                                    <td class="label">Requer Troca NF:</td>
+                                    <td><span t-field="o.requer_troca_nf"/></td>
+                                    <t t-if="o.requer_troca_nf">
+                                        <td class="label">Início Troca NF:</td>
+                                        <td><span t-field="o.troca_nf_inicio"/></td>
+                                    </t>
+                                    <t t-if="o.requer_troca_nf">
+                                        <td class="label">Fim Troca NF:</td>
+                                        <td><span t-field="o.troca_nf_fim"/></td>
+                                    </t>
+                                </tr>
+                                <t t-if="o.tipo_operacao_principal in ['out', 'inout']">
+                                    <tr>
+                                        <td class="label">Prioridade Outbound:</td>
+                                        <td><span t-field="o.prioridade_outbound"/></td>
+                                        <td class="label">Canal de Venda:</td>
+                                        <td><span t-field="o.canal_venda"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Requer Lacre:</td>
+                                        <td><span t-field="o.requer_lacre"/></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </t>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spm_training_course_action" model="ir.actions.act_window">
+        <field name="name">Cursos</field>
+        <field name="res_model">spm.training.course</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="spm_training_matrix_action" model="ir.actions.act_window">
+        <field name="name">Matriz de Treinamento</field>
+        <field name="res_model">spm.training.matrix</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="spm_training_record_action" model="ir.actions.act_window">
+        <field name="name">Eventos de Treinamento</field>
+        <field name="res_model">spm.training.record</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="spm_employee_training_line_action" model="ir.actions.act_window">
+        <field name="name">Histórico por Funcionário</field>
+        <field name="res_model">spm.employee.training.line</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="spm_training_analysis_action" model="ir.actions.act_window">
+        <field name="name">Análise de Treinamentos</field>
+        <field name="res_model">spm.training.record</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+    </record>
+
+    <menuitem id="spm_training_root_menu" name="Treinamentos OEA" sequence="10"/>
+
+    <menuitem id="spm_training_analysis_menu" 
+        name="Análise" 
+        parent="spm_training_root_menu" 
+        action="spm_training_analysis_action" 
+        sequence="5"/>
+        
+    <menuitem id="spm_training_record_menu" 
+        name="Eventos de Treinamento" 
+        parent="spm_training_root_menu" 
+        action="spm_training_record_action" 
+        sequence="10"/>
+
+    <menuitem id="spm_employee_training_line_menu" 
+        name="Histórico por Funcionário" 
+        parent="spm_training_root_menu" 
+        action="spm_employee_training_line_action" 
+        sequence="15"/>
+
+    <menuitem id="spm_training_planning_menu" 
+        name="Configuração" 
+        parent="spm_training_root_menu" 
+        sequence="20"/>
+
+    <menuitem id="spm_training_matrix_menu" 
+        name="Matriz" 
+        parent="spm_training_planning_menu" 
+        action="spm_training_matrix_action" 
+        sequence="10"/>
+
+    <menuitem id="spm_training_course_menu" 
+        name="Catálogo de Cursos" 
+        parent="spm_training_planning_menu" 
+        action="spm_training_course_action" 
+        sequence="20"/>
+        
+     <record id="spm_training_record_action_test" model="ir.actions.act_window">
+        <field name="name">Eventos (TESTE)</field>
+        <field name="res_model">spm.training.record</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="spm_training_record_view_form"/>
+    </record>
+
+    <menuitem id="spm_training_record_menu_test"
+        name="TESTE - Abrir Eventos"
+        parent="spm_training_root_menu"
+        action="spm_training_record_action_test"
+        sequence="99"/>
+
+</odoo>

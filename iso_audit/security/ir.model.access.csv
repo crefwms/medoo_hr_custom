@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_iso_audit_plan_user,iso.audit.plan.user,model_iso_audit_plan,base.group_user,1,1,1,1
+access_iso_audit_user,iso.audit.user,model_iso_audit,base.group_user,1,1,1,1
+access_iso_audit_finding_user,iso.audit.finding.user,model_iso_audit_finding,base.group_user,1,1,1,1

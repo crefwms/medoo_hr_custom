@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="custom_external_layout_footer_for_boletim_TEST" inherit_id="web.external_layout_standard">
+        <xpath expr="//div[hasclass('o_report_layout_standard')]" position="append_content">
+            <p style="color:red; text-align:center; border:2px solid red; margin:10px; padding:5px; font-weight:bold;">
+                *** TESTE DE HERANÇA DO RODAPÉ FUNCIONOU! ***
+            </p>
+        </xpath>
+    </template>
+</odoo>

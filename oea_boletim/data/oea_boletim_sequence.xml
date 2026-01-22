@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1"> <record id="seq_oea_boletim" model="ir.sequence">
+            <field name="name">Sequência Boletim OEA</field>
+            <field name="code">oea.boletim.sequence</field>
+            <field name="prefix">BO-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/> </record>
+    </data>
+</odoo>

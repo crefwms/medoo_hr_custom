@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="iso_root_menu"
+        name="Gestão ISO"
+        sequence="20"
+        web_icon="iso_base,static/description/icon.png"/>
+
+    <menuitem
+        id="iso_dictionary_menu"
+        name="Dicionário ISO"
+        parent="iso_root_menu"
+        action="iso_requirement_action"
+        sequence="10"/>
+
+    <menuitem
+        id="iso_config_menu"
+        name="Configuração"
+        parent="iso_root_menu"
+        sequence="100"/>
+
+    <menuitem
+        id="iso_standard_menu"
+        name="Normas"
+        parent="iso_config_menu"
+        action="iso_standard_action"
+        sequence="10"/>
+</odoo>

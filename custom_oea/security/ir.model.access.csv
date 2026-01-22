@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pop_document,access_pop_document,model_pop_document,base.group_user,1,1,1,1
+access_pop_version,access_pop_version,model_pop_version,base.group_user,1,1,1,1
+access_pop_category,access_pop_category,model_pop_category,base.group_user,1,1,1,1
+access_oea_requirement,access_oea_requirement,model_oea_requirement,base.group_user,1,1,1,1
+access_oea_requirement_category,access_oea_requirement_category,model_oea_requirement_category,base.group_user,1,1,1,1
+access_oea_action_plan,access_oea_action_plan,model_oea_action_plan,base.group_user,1,1,1,1
+access_oea_intervenient,access_oea_intervenient,model_oea_intervenient,base.group_user,1,1,1,1
+access_pop_document_type,access_pop_document_type,model_pop_document_type,base.group_user,1,1,1,1
+access_oea_risk,access_oea_risk,model_oea_risk,base.group_user,1,1,1,1
+access_oea_audit,access_oea_audit,model_oea_audit,base.group_user,1,1,1,1
+access_oea_audit_finding,access_oea_audit_finding,model_oea_audit_finding,base.group_user,1,1,1,1
+access_oea_dashboard,access_oea_dashboard,model_oea_dashboard,base.group_user,1,1,1,1

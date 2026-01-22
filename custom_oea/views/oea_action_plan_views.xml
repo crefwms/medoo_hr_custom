@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oea_action_plan_view_list" model="ir.ui.view">
+        <field name="name">oea.action.plan.list</field>
+        <field name="model">oea.action.plan</field>
+        <field name="arch" type="xml">
+            <list decoration-success="status == 'done'" decoration-muted="status == 'cancelled'" decoration-warning="status == 'in_progress'">
+                <field name="name"/>
+                <field name="requirement_id"/>
+                <field name="responsible_user_id"/>
+                <field name="due_date"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oea_action_plan_view_kanban" model="ir.ui.view">
+        <field name="name">oea.action.plan.kanban</field>
+        <field name="model">oea.action.plan</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status">
+                <field name="name"/>
+                <field name="responsible_user_id"/>
+                <field name="due_date"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div><strong><field name="name"/></strong></div>
+                            <div>Requisito: <field name="requirement_id"/></div>
+                            <div>Responsável: <field name="responsible_user_id"/></div>
+                            <div>Prazo: <field name="due_date"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="oea_action_plan_view_form" model="ir.ui.view">
+        <field name="name">oea.action.plan.form</field>
+        <field name="model">oea.action.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_as_in_progress" string="Iniciar Ação" type="object" class="oe_highlight" invisible="status != 'to_do'"/>
+                    <button name="action_mark_as_done" string="Marcar como Concluído" type="object" class="oe_highlight" invisible="status != 'in_progress'"/>
+                    <field name="status" widget="statusbar" statusbar_visible="to_do,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Ex: Treinar equipe na nova política..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="requirement_id"/>
+                            <field name="responsible_user_id"/>
+                        </group>
+                        <group>
+                            <field name="due_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descrição e Causa Raiz">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_oea_action_plan" model="ir.actions.act_window">
+        <field name="name">Plano de Ação</field>
+        <field name="res_model">oea.action.plan</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_oea_action_plan"
+        name="Plano de Ação"
+        parent="menu_oea_root"
+        action="action_oea_action_plan"
+        sequence="20"/>
+</odoo>

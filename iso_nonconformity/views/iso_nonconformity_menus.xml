@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem
+            id="iso_nonconformity_menu"
+            name="Não Conformidades"
+            parent="iso_base.iso_root_menu"
+            action="iso_nonconformity_action"
+            sequence="20"/>
+    </data>
+</odoo>

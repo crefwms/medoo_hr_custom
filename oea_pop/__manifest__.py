@@ -1,0 +1,22 @@
+{
+    'name': 'Gestão de POPs - OEA',
+    'version': '1.0',
+    'category': 'OEA',
+    'author': 'Medoo',
+    'company': 'C R & F Consultoria',
+    'maintainer': 'Medoo',
+    'license': 'LGPL-3',
+    'summary': 'Gestão de Procedimentos Operacionais Padrão alinhado ao OEA',
+    'description': 'Este módulo permite gerenciar os Procedimentos Operacionais Padrão da empresa, tendo como alinhamento os requisitos do OEA Segurança. Funcionalidades: Criação e gestão de POPs; Numeração automática inteligente; Controle por empresa e área; Gestão de funcionários instruídos; Workflow de aprovação.',
+    'website': 'https://www.medoo.com.br',
+    'depends': ['base', 'hr', 'mail','oea_base'],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/sequence.xml',
+        'views/hr_extension_views.xml',
+        'views/oea_pop_document_views.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}

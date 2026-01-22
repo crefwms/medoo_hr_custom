@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ativo_hardware,access.ativo.hardware,model_ativo_hardware,base.group_user,1,1,1,1
+access_ativo_licenca,access.ativo.licenca,model_ativo_licenca,base.group_user,1,1,1,1
+access_ativo_hardware_tipo,access.ativo.hardware.tipo,model_ativo_hardware_tipo,base.group_user,1,1,1,1
+access_ativo_licenca_tipo,access.ativo.licenca.tipo,model_ativo_licenca_tipo,base.group_user,1,1,1,1

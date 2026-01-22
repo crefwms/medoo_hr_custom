@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_oea_requirement_form" model="ir.ui.view">
+            <field name="name">oea.requirement.form</field>
+            <field name="model">oea.requirement</field>
+            <field name="arch" type="xml">
+                <form string="Requisito OEA">
+                    <header>
+                        <button name="action_view_pops" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="pop_count" widget="statinfo" nolabel="1"/>
+                                </span>
+                                <span class="o_stat_text">POPs</span>
+                            </div>
+                        </button>
+                    </header>
+                    <div class="oea_form_centered">
+                        <sheet>
+                            <field name="status" widget="statusbar" statusbar_visible="draft,in_progress,approved"/>
+                            <group>
+                                <group> <field name="item"/>
+                                    <field name="name"/>
+                                    <field name="title"/>
+                                    <field name="category"/>
+                                    <field name="responsavel_id"/>
+                                </group>
+                                <group> <field name="obligatory"/>
+                                    <field name="intervenients"/>
+                                    <field name="data_ultima_analise"/>
+                                    </group>
+                            </group>
+                            <group string="Detalhamento do Requisito">
+                                <field name="requirements" nolabel="1"/>
+                            </group>
+                            <group string="Guia de Implementação (Opcional)">
+                                <field name="description" nolabel="1"/>
+                            </group>
+                            <notebook>
+                                <page string="Checklists de Auditoria">
+                                    <field name="checklist_ids">
+                                        <list editable="bottom"> <field name="check_date"/>
+                                            <field name="auditor_id"/>
+                                            <field name="compliant"/>
+                                            <field name="evidence" optional="show"/> </list>
+                                    </field>
+                                </page>
+                                </notebook>
+                        </sheet>
+                    </div>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_oea_requirement_list" model="ir.ui.view">
+            <field name="name">oea.requirement.list</field>
+            <field name="model">oea.requirement</field>
+            <field name="arch" type="xml">
+                <list> <field name="item"/>
+                    <field name="name"/>
+                    <field name="title" optional="hide"/> <field name="category"/>
+                    <field name="responsavel_id" optional="show"/>
+                    <field name="pop_count" optional="show" sum="Total POPs"/> <field name="status"/>
+                    <field name="obligatory" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <menuitem id="oea_menu_requirements" name="Requisitos OEA" parent="oea_menu_root" sequence="10"/>
+
+        <record id="action_oea_requirements" model="ir.actions.act_window">
+            <field name="name">Requisitos OEA</field>
+            <field name="res_model">oea.requirement</field>
+            <field name="view_mode">list,form</field> </record>
+
+        <menuitem id="oea_menu_requirements_action" parent="oea_menu_requirements" action="action_oea_requirements" sequence="1"/>
+
+    </data>
+</odoo>

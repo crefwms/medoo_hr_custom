@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_global_kpi_dashboard_form" model="ir.ui.view">
+        <field name="name">global.kpi.dashboard.form</field>
+        <field name="model">global.kpi.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard de KPIs do Armazém">
+                <sheet>
+                    <div class="oe_title mb-4">
+                        <h1>Dashboard de KPIs do Armazém</h1>
+                    </div>
+                    
+                    <h2 class="mt-4">Armazenagem Interna</h2>
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="card shadow-sm"><div class="card-body text-center">
+                                <h5 class="card-title">Meta Contratual</h5>
+                                <h2 class="o_stat_value"><field name="standard_capacity_internal" nolabel="1"/></h2>
+                            </div></div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card shadow-sm"><div class="card-body text-center">
+                                <h5 class="card-title">Ocupação Real</h5>
+                                <h2 class="o_stat_value"><field name="total_physical_pallets_internal" nolabel="1"/></h2>
+                            </div></div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card shadow-sm"><div class="card-body text-center">
+                                <h5 class="card-title">Variação</h5>
+                                <h2 class="o_stat_value"><field name="variance_vs_standard_internal" nolabel="1" widget="badge" decoration-danger="variance_vs_standard_internal > 0" decoration-success="variance_vs_standard_internal &lt;= 0"/></h2>
+                            </div></div>
+                        </div>
+                    </div>
+                    <group string="Indicadores de Eficiência (Interno)">
+                        <field name="avg_stacking_internal" string="Empilhamento Médio Real"/>
+                    </group>
+
+                    <h2 class="mt-4">Armazenagem Externa</h2>
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="card shadow-sm"><div class="card-body text-center">
+                                <h5 class="card-title">Meta Contratual</h5>
+                                <h2 class="o_stat_value"><field name="standard_capacity_external" nolabel="1"/></h2>
+                            </div></div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card shadow-sm"><div class="card-body text-center">
+                                <h5 class="card-title">Ocupação Real</h5>
+                                <h2 class="o_stat_value"><field name="total_physical_pallets_external" nolabel="1"/></h2>
+                            </div></div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card shadow-sm"><div class="card-body text-center">
+                                <h5 class="card-title">Variação</h5>
+                                <h2 class="o_stat_value"><field name="variance_vs_standard_external" nolabel="1" widget="badge" decoration-danger="variance_vs_standard_external > 0" decoration-success="variance_vs_standard_external &lt;= 0"/></h2>
+                            </div></div>
+                        </div>
+                    </div>
+                    <group string="Indicadores de Eficiência (Externo)">
+                        <field name="avg_stacking_external" string="Empilhamento Médio Real"/>
+                    </group>
+
+                    <h2 class="mt-4">Totais Gerais</h2>
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="card shadow-sm"><div class="card-body text-center">
+                                <h5 class="card-title">Meta Contratual Total</h5>
+                                <h2 class="o_stat_value"><field name="standard_capacity_total" nolabel="1"/></h2>
+                            </div></div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card shadow-sm"><div class="card-body text-center">
+                                <h5 class="card-title">Ocupação Real Total</h5>
+                                <h2 class="o_stat_value"><field name="total_physical_pallets_total" nolabel="1"/></h2>
+                            </div></div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card shadow-sm"><div class="card-body text-center">
+                                <h5 class="card-title">Variação Total</h5>
+                                <h2 class="o_stat_value"><field name="variance_vs_standard_total" nolabel="1" widget="badge" decoration-danger="variance_vs_standard_total > 0" decoration-success="variance_vs_standard_total &lt;= 0"/></h2>
+                            </div></div>
+                        </div>
+                    </div>
+                    <group string="Indicadores de Eficiência (Total)">
+                        <field name="avg_stacking_total" string="Empilhamento Médio Real (Geral)"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <data noupdate="1">
+        <record id="global_kpi_dashboard_default_record" model="global.kpi.dashboard"/>
+    </data>
+
+    <record id="action_global_kpi_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard de KPIs</field>
+        <field name="res_model">global.kpi.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="res_id" eval="ref('global_kpi_dashboard_default_record')"/>
+    </record>
+</odoo>

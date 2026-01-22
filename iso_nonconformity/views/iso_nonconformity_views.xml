@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="iso_nonconformity_form_view" model="ir.ui.view">
+            <field name="name">iso.nonconformity.form</field>
+            <field name="model">iso.nonconformity</field>
+            <field name="arch" type="xml">
+                <form string="Não Conformidade">
+                    <header>
+                        <button name="action_confirm" string="Confirmar Análise" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                        <button name="action_plan" string="Definir Plano de Ação" type="object" class="oe_highlight" invisible="state != 'in_analysis'"/>
+                        <button name="action_progress" string="Iniciar Execução" type="object" class="oe_highlight" invisible="state != 'action_plan'"/>                       
+                        <button name="action_done" string="Concluir" type="object" class="oe_highlight" invisible="state != 'in_progress'"/>                      
+                        <button name="action_cancel" string="Cancelar" type="object" invisible="state in ['done', 'cancel']"/>                      
+                        <field name="state" widget="statusbar" statusbar_visible="draft,in_analysis,action_plan,done"/>
+                    </header>
+                
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="detection_date"/>
+                                <field name="source"/>
+                                <field name="responsible_id"/>
+                            </group>
+                        </group>
+            
+                        <group string="Descrição da Não Conformidade" col="1">
+                             <field name="description" nolabel="1"/>
+                        </group>
+
+                        <group string="Vinculos com o Dicionário ISO" col="1">
+                            <field name="requirement_ids" widget="many2many_tags" nolabel="1" options="{'no_create_edit': True}"/>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Plano de Ação">
+                                <field name="corrective_action_ids">
+                                    <list editable="bottom">
+                                        <field name="action_type"/>
+                                        <field name="description"/>
+                                        <field name="responsible_id"/>
+                                        <field name="due_date"/>
+                                        <field name="status"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="iso_nonconformity_list_view" model="ir.ui.view">
+            <field name="name">iso.nonconformity.list</field>
+            <field name="model">iso.nonconformity</field>
+            <field name="arch" type="xml">
+                <list string="Não Conformidades">
+                    <field name="name"/>
+                    <field name="description" string="Descrição"/>
+                    <field name="detection_date"/>
+                    <field name="source"/>
+                    <field name="responsible_id"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="iso_nonconformity_action" model="ir.actions.act_window">
+            <field name="name">Não Conformidades</field>
+            <field name="res_model">iso.nonconformity</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="iso_nonconformity_graph_view" model="ir.ui.view">
+            <field name="name">iso.nonconformity.graph</field>
+            <field name="model">iso.nonconformity</field>
+            <field name="arch" type="xml">
+                <graph string="Análise de Não Conformidades">
+                    <field name="source" type="row"/>
+                    <field name="state" type="col"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="iso_nonconformity_pivot_view" model="ir.ui.view">
+            <field name="name">iso.nonconformity.pivot</field>
+            <field name="model">iso.nonconformity</field>
+            <field name="arch" type="xml">
+                <pivot string="Tabela de Não Conformidades">
+                    <field name="source" type="row"/>
+                    <field name="state" type="col"/>
+                </pivot>
+            </field>
+        </record>
+
+    </data>
+</odoo>

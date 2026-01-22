@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_employee_security_check_hr_user,hr.employee.security.check.user,model_hr_employee_security_check,base.group_user,1,1,1,0
+access_hr_employee_security_check_hr_manager,hr.employee.security.check.manager,model_hr_employee_security_check,hr.group_hr_manager,1,1,1,1
+access_medoo_oea_complaint_user,medoo.oea.complaint.user,model_medoo_oea_complaint,base.group_user,1,1,1,0
+access_medoo_oea_complaint_manager,medoo.oea.complaint.manager,model_medoo_oea_complaint,base.group_system,1,1,1,1

@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_marcacao_registro_user,marcacao.registro.user,model_marcacao_registro,base.group_user,1,1,1,1
+access_marcacao_carroceria_tipo_user,marcacao.carroceria.tipo.user,model_marcacao_carroceria_tipo,base.group_user,1,1,1,1
+access_marcacao_amarracao_tipo_user,marcacao.amarracao.tipo.user,model_marcacao_amarracao_tipo,base.group_user,1,1,1,1
+access_marcacao_aperto_tipo_user,marcacao.aperto.tipo.user,model_marcacao_aperto_tipo,base.group_user,1,1,1,1
+access_marcacao_veiculo_tipo_user,marcacao.veiculo.tipo.user,model_marcacao_veiculo_tipo,base.group_user,1,1,1,1
+access_marcacao_veiculo_user,marcacao.veiculo.user,model_marcacao_veiculo,base.group_user,1,1,1,1
+access_marcacao_tipo_veiculo_geral_user,marcacao.tipo.veiculo.geral.user,model_marcacao_tipo_veiculo_geral,base.group_user,1,1,1,1

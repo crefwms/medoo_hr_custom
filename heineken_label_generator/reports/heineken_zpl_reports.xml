@@ -1,0 +1,33 @@
+<odoo>
+    <!-- Relatório ZPL para QR Code -->
+    <template id="report_zpl_qr">
+        <t t-call="web.external_layout">
+            <t t-raw="o._generate_zpl_qr()"/>
+        </t>
+    </template>
+
+    <record id="action_report_zpl_qr" model="ir.actions.report">
+        <field name="name">Etiqueta ZPL - QR Code</field>
+        <field name="model">heineken.product.label</field>
+        <field name="report_type">qweb-text</field>
+        <field name="report_name">heineken_label_generator.report_zpl_qr</field>
+        <field name="binding_model_id" ref="model_heineken_product_label"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Relatório ZPL para Código de Barras -->
+    <template id="report_zpl_barcode">
+        <t t-call="web.external_layout">
+            <t t-raw="o._generate_zpl_barcode()"/>
+        </t>
+    </template>
+
+    <record id="action_report_zpl_barcode" model="ir.actions.report">
+        <field name="name">Etiqueta ZPL - Código de Barras</field>
+        <field name="model">heineken.product.label</field>
+        <field name="report_type">qweb-text</field>
+        <field name="report_name">heineken_label_generator.report_zpl_barcode</field>
+        <field name="binding_model_id" ref="model_heineken_product_label"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

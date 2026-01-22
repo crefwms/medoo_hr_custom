@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem
+            id="iso_document_menu"
+            name="Documentos Controlados"
+            parent="iso_base.iso_root_menu"
+            action="iso_document_action"
+            sequence="30"/>
+    </data>
+</odoo>

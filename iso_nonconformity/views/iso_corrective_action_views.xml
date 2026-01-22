@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="iso_corrective_action_tree_view" model="ir.ui.view">
+            <field name="name">iso.corrective.action.list</field>
+            <field name="model">iso.corrective_action</field>
+            <field name="arch" type="xml">
+                <list string="Ações Corretivas">
+                    <field name="nonconformity_id"/>
+                    <field name="description"/>
+                    <field name="responsible_id"/>
+                    <field name="due_date"/>
+                    <field name="status"/>
+                </list>
+            </field>
+        </record>
+    </data>
+</odoo>

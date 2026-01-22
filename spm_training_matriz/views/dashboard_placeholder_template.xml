@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="spm_training_matriz.DashboardPlaceholder" name="Dashboard Placeholder" t-name="spm_training_matriz.DashboardPlaceholder">
+            <div class="o_training_dashboard">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">
+                                        <i class="fa fa-graduation-cap"/> Gestão de Treinamentos
+                                    </h2>
+                                </div>
+                                <div class="card-body">
+                                    <div class="alert alert-info" role="alert">
+                                        <h4 class="alert-heading">Bem-vindo ao Dashboard de Treinamentos!</h4>
+                                        <p>Este módulo permite gerenciar toda a matriz de treinamento da sua empresa.</p>
+                                        <hr/>
+                                        <p class="mb-0">Use os menus abaixo para acessar as funcionalidades:</p>
+                                    </div>
+                                    
+                                    <div class="row mt-4">
+                                        <div class="col-md-6">
+                                            <div class="card border-primary">
+                                                <div class="card-body text-center">
+                                                    <i class="fa fa-table fa-3x text-primary mb-3"/>
+                                                    <h5 class="card-title">Matriz de Treinamento</h5>
+                                                    <p class="card-text">Configure quais cursos são obrigatórios para cada cargo.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card border-success">
+                                                <div class="card-body text-center">
+                                                    <i class="fa fa-history fa-3x text-success mb-3"/>
+                                                    <h5 class="card-title">Histórico de Treinamentos</h5>
+                                                    <p class="card-text">Registre e acompanhe os treinamentos realizados pelos funcionários.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mt-3">
+                                        <div class="col-12">
+                                            <div class="alert alert-warning" role="alert">
+                                                <strong>Em Desenvolvimento:</strong> Dashboard detalhado com métricas e relatórios será implementado em breve.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </data>
+</odoo>

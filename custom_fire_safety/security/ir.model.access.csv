@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_safety_point_user,safety.point.user,model_safety_point,base.group_user,1,1,1,1
+access_fire_safety_equipment_user,fire.safety.equipment.user,model_fire_safety_equipment,base.group_user,1,1,1,1
+access_equipment_inspection_user,equipment.inspection.user,model_equipment_inspection,base.group_user,1,1,1,1
+access_equipment_movement_user,equipment.movement.user,model_equipment_movement,base.group_user,1,1,1,1

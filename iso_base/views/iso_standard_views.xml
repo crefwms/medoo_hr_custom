@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="iso_standard_form_view" model="ir.ui.view">
+        <field name="name">iso.standard.form</field>
+        <field name="model">iso.standard</field>
+        <field name="arch" type="xml">
+            <form string="Norma ISO">
+                <sheet>
+                    <widget name="web_ribbon" title="Arquivado" bg_color="bg-danger" invisible="active == True"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Ex: Qualidade"/>
+                        </h1>
+                        <h2>
+                            <field name="code" placeholder="Ex: ISO 9001:2015"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Detalhes">
+                        <field name="description" nolabel="1" placeholder="Descrição detalhada da norma e seu escopo..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="iso_standard_tree_view" model="ir.ui.view">
+        <field name="name">iso.standard.list</field>
+        <field name="model">iso.standard</field>
+        <field name="arch" type="xml">
+            <list string="Normas ISO">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="iso_standard_action" model="ir.actions.act_window">
+        <field name="name">Normas ISO</field>
+        <field name="res_model">iso.standard</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

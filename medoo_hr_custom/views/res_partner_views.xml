@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_partner_form_inherit_medoo_oea_hr" model="ir.ui.view">
+            <field name="name">res.partner.form.inherit.medoo.oea.hr</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/> <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="RH OEA" name="partner_hr_oea_tab" invisible="not x_oea_partner">
+                        <group>
+                            <field name="x_oea_partner"/>
+                            <field name="x_oea_hr_oriented" invisible="not x_oea_partner"/>
+                            <field name="x_oea_hr_orientation_date" invisible="not x_oea_hr_oriented"/>
+                            <field name="x_oea_hr_conformity_status" invisible="not x_oea_hr_oriented"/>
+                            <field name="x_oea_hr_last_review_date" invisible="not x_oea_hr_oriented"/>
+                            <field name="x_oea_hr_notes" invisible="not x_oea_hr_oriented"/>
+                        </group>
+                        </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

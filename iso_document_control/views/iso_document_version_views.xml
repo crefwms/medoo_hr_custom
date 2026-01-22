@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="iso_document_version_list_view" model="ir.ui.view">
+            <field name="name">iso.document.version.list</field>
+            <field name="model">iso.document.version</field>
+            <field name="arch" type="xml">
+                <list string="Histórico de Versões">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="version"/>
+                    <field name="change_date"/>
+                    <field name="change_user_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="iso_document_version_form_view" model="ir.ui.view">
+            <field name="name">iso.document.version.form</field>
+            <field name="model">iso.document.version</field>
+            <field name="arch" type="xml">
+                <form string="Versão Histórica do Documento">
+                    <sheet>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                        <h2>
+                            <field name="code"/> - Versão <field name="version"/>
+                        </h2>
+                        <group>
+                             <field name="change_date"/>
+                             <field name="change_user_id"/>
+                             <field name="change_reason"/>
+                             <field name="attachment_data" filename="attachment_name"/>
+                             <field name="attachment_name" invisible="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

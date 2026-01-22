@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_iso_nonconformity_user,iso.nonconformity.user,iso_nonconformity.model_iso_nonconformity,base.group_user,1,1,1,1
+access_iso_corrective_action_user,iso.corrective.action.user,iso_nonconformity.model_iso_corrective_action,base.group_user,1,1,1,1

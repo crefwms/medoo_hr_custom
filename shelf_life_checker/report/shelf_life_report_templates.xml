@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_shelf_life_line_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Consulta de Shelf Life</h2>
+                        
+                        <div class="row mt32 mb32">
+                            <div class="col-4">
+                                <strong>Cliente:</strong>
+                                <p t-field="doc.wizard_id.partner_id.name"/>
+                            </div>
+                            <div class="col-4">
+                                <strong>Matrícula SAP:</strong>
+                                <p t-field="doc.wizard_id.partner_id.ref"/>
+                            </div>
+                            <div class="col-4">
+                                <strong>Número da DT:</strong>
+                                <p t-field="doc.wizard_id.dt_number"/>
+                            </div>
+                        </div>
+                        <div class="row mb32">
+                             <div class="col-4">
+                                <strong>Política de Shelf Life:</strong>
+                                <p><span t-field="doc.wizard_id.partner_id.x_shelf_life_percent"/>%</p>
+                            </div>
+                        </div>
+
+                        <h4>Resultado da Análise</h4>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Endereço</th>
+                                    <th>Data de Produção</th>
+                                    <th>Idade do Lote (Dias)</th>
+                                    <th class="text-right">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span t-field="doc.product_id.display_name"/></td>
+                                    <td><span t-field="doc.location_id.display_name"/></td>
+                                    <td><span t-field="doc.production_date" t-options='{"widget": "date"}'/></td>
+                                    <td>
+                                        <t t-if="doc.production_date">
+                                            <span t-esc="(datetime.date.today() - doc.production_date).days"/>
+                                        </t>
+                                    </td>
+                                    <td class="text-right"><span t-field="doc.status"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <strong>Data da Consulta:</strong>
+                                <p t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

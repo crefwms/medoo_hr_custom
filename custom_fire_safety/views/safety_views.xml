@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_safety_point" model="ir.actions.act_window">
+        <field name="name">Pontos de Segurança</field>
+        <field name="res_model">safety.point</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_safety_point_list" model="ir.ui.view">
+        <field name="name">safety.point.list</field>
+        <field name="model">safety.point</field>
+        <field name="arch" type="xml">
+            <list string="Pontos de Segurança">
+                <field name="name"/>
+                <field name="location_description"/>
+                <field name="required_equipment_type"/>
+                <field name="current_equipment_name"/> <field name="state" widget="badge" decoration-success="state == 'operational'" decoration-danger="state == 'empty'"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_safety_point_form" model="ir.ui.view">
+        <field name="name">safety.point.form</field>
+        <field name="model">safety.point</field>
+        <field name="arch" type="xml">
+            <form string="Ponto de Segurança">
+                <header>
+                    <button name="action_open_zpl_wizard" string="Imprimir Etiqueta (Zebra)" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_avatar">
+                        <field name="qr_code" widget="image"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Ex: PONTO-01"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="location_description" placeholder="Ex: Corredor do 2º Andar, ao lado do elevador"/>
+                            <field name="required_equipment_type"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fire_safety_equipment" model="ir.actions.act_window">
+        <field name="name">Equipamentos</field>
+        <field name="res_model">fire.safety.equipment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_fire_safety_equipment_list" model="ir.ui.view">
+        <field name="name">fire.safety.equipment.list</field>
+        <field name="model">fire.safety.equipment</field>
+        <field name="arch" type="xml">
+            <list string="Equipamentos de Segurança">
+                <field name="name"/>
+                <field name="equipment_type"/>
+                <field name="serial_number"/>
+                <field name="point_id"/> <field name="state" widget="badge" decoration-success="state == 'operational'" decoration-warning="state == 'maintenance'" decoration-danger="state == 'disposed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fire_safety_equipment_form" model="ir.ui.view">
+        <field name="name">fire.safety.equipment.form</field>
+        <field name="model">fire.safety.equipment</field>
+        <field name="arch" type="xml">
+            <form string="Equipamento de Segurança">
+                <header>
+                    <button name="action_perform_inspection" string="Registrar Inspeção" type="object"/>
+                    <button name="action_collect_equipment" string="Recolher Equipamento" type="object" class="oe_highlight" invisible="state != 'operational'"/>
+                    <button name="action_return_equipment" string="Devolver ao Posto" type="object" class="oe_highlight" invisible="state != 'maintenance'"/>                   
+                    <button name="action_open_zpl_wizard" string="Imprimir Etiqueta (Zebra)" type="object" class="oe_highlight"/>
+                    <button name="action_dispose_equipment" string="Dar Baixa (Sucata)" type="object" invisible="state == 'disposed'" confirm="Você tem certeza que deseja dar baixa definitiva neste equipamento? Esta ação não pode ser desfeita."/>
+                    <field name="state" widget="statusbar" statusbar_visible="operational,maintenance,disposed"/>
+                </header>
+                <sheet>
+                    <div class="oe_avatar">
+                        <field name="qr_code" widget="image"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Ex: EXT-CO2-001"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="serial_number"/>
+                            <field name="equipment_type"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="point_id"/> <field name="next_charge_date"/>
+                            <field name="next_hydro_test_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Inspeções">
+                            <field name="inspection_ids">
+                                <list>
+                                    <field name="inspection_date"/>
+                                    <field name="inspector_id"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'ok'" decoration-danger="state == 'nok'"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>

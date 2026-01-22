@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="iso_requirement_form_view" model="ir.ui.view">
+        <field name="name">iso.requirement.form</field>
+        <field name="model">iso.requirement</field>
+        <field name="arch" type="xml">
+            <form string="Requisito da Norma">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="standard_id"/>
+                            <field name="parent_id"/>
+                        </group>
+                        <group>
+                             <field name="clause"/>
+                        </group>
+                    </group>
+                    <group>
+                         <field name="name" string="Título"/>
+                         <field name="description" placeholder="Cole aqui o texto completo do requisito da norma..."/>
+                    </group>
+                    <notebook>
+                        <page string="Sub-requisitos">
+                            <field name="child_ids">
+                                <list>
+                                    <field name="clause"/>
+                                    <field name="name"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="iso_requirement_list_view" model="ir.ui.view">
+        <field name="name">iso.requirement.list</field>
+        <field name="model">iso.requirement</field>
+        <field name="arch" type="xml">
+            <list string="Dicionário de Requisitos">
+                <field name="clause"/>
+                <field name="complete_name"/>
+                <field name="standard_id" string="Norma"/>
+
+                <field name="standard_code"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="iso_requirement_action" model="ir.actions.act_window">
+        <field name="name">Dicionário de Requisitos</field>
+        <field name="res_model">iso.requirement</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Nenhum requisito cadastrado.
+            </p><p>
+                Clique para cadastrar as seções e cláusulas das suas normas ISO.
+            </p>
+        </field>
+    </record>
+</odoo>

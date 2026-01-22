@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_shelf_life_query_wizard,shelf.life.query.wizard,model_shelf_life_query_wizard,base.group_user,1,1,1,1
+access_shelf_life_query_wizard_line,shelf.life.query.wizard.line,model_shelf_life_query_wizard_line,base.group_user,1,1,1,1
+access_shelf_life_flow_user,shelf.life.flow internal user access,model_shelf_life_flow,base.group_user,1,1,1,1
+access_shelf_life_product_portal,shelf.life.product portal access,model_shelf_life_flow,shelf_life_checker.group_portal_cliente,1,0,0,0

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_beeloo_kpi_tree" model="ir.ui.view">
+        <field name="name">beeloo.logistica.kpi.tree</field>
+        <field name="model">beeloo.logistica.kpi</field>
+        <field name="arch" type="xml">
+            <list string="KPI Logística" decoration-danger="trt_horas > 4" decoration-success="trt_horas &lt; 2">
+                <field name="id_externo" optional="hide"/>
+                <field name="transportadora"/>
+                <field name="placa"/>
+                <field name="data_entrada"/>
+                <field name="trt_horas" avg="Média TRT"/>
+                <field name="tempo_operacao_min" avg="Média Operação"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_beeloo_kpi_graph" model="ir.ui.view">
+        <field name="name">beeloo.logistica.kpi.graph</field>
+        <field name="model">beeloo.logistica.kpi</field>
+        <field name="arch" type="xml">
+            <graph string="Análise de TRT" type="bar" sample="1">
+                <field name="transportadora"/>
+                <field name="trt_horas" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_beeloo_kpi" model="ir.actions.act_window">
+        <field name="name">Dashboard Logística (TRT)</field>
+        <field name="res_model">beeloo.logistica.kpi</field>
+        <field name="view_mode">graph,list,form</field>
+    </record>
+
+    <record id="action_sync_sql_server" model="ir.actions.server">
+        <field name="name">Sincronizar SQL Server</field>
+        <field name="model_id" ref="model_beeloo_logistica_kpi"/>
+        <field name="binding_model_id" ref="model_beeloo_logistica_kpi"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = model.action_sync_sql()
+        </field>
+    </record>
+
+    <menuitem id="menu_beeloo_root" name="Beeloo WMS" sequence="10"/>
+    <menuitem id="menu_beeloo_kpi" name="Dashboard TRT" parent="menu_beeloo_root" action="action_beeloo_kpi"/>
+
+</odoo>

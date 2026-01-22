@@ -1,0 +1,6 @@
+/* Centraliza e limita a largura máxima dos formulários OEA */
+.oea_form_centered {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+} 

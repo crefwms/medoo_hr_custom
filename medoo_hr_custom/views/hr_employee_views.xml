@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_employee_form_inherit_medoo_oea" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit.medoo.oea</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Segurança OEA" name="security_oea_tab" invisible="not x_is_in_sensitive_position">
+                        <group string="Verificações de Segurança OEA">
+                            <field name="x_is_in_sensitive_position" readonly="1" string="Em Cargo Sensível OEA"/>
+                            <field name="x_last_oea_check_date"/>
+                            <field name="x_next_oea_check_date"/>
+                            <field name="x_oea_check_status"/>
+                            <field name="x_oea_check_notes" nolabel="1" placeholder="Detalhes da verificação e ações tomadas..."/>
+                        </group>
+                        
+                        <group string="Histórico de Verificações Periódicas OEA">
+                            <field name="x_security_check_history_ids">
+                                <list editable="bottom">
+                                    <field name="check_date"/>
+                                    <field name="check_type"/>
+                                    <field name="check_result"/>
+                                    <field name="responsible_user_id" string="Responsável"/>
+                                    <field name="notes" optional="hide"/>
+                                    <field name="attachment_ids" widget="many2many_tags" optional="hide"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="employee_id" invisible="1"/>
+                                        <field name="check_date"/>
+                                        <field name="check_type"/>
+                                        <field name="check_result"/>
+                                        <field name="responsible_user_id"/>
+                                        <field name="notes"/>
+                                        <field name="attachment_ids" widget="many2many_tags"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </group>
+
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_hr_employee_form_inherit_medoo_oea_access" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit.medoo.oea.access</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='job_id']" position="after">
+                    <group string="Identificação e Controle de Acesso OEA">
+                        <field name="x_badge_number"/>
+                        <field name="x_badge_issue_date"/>
+                        <field name="x_badge_return_date"/>
+                        <field name="x_access_control_id"/>
+                        <!--<field name="x_delivery_term_attachment_id" widget="many2one_binary" filename="name"/>-->
+                        <!--<field name="x_delivery_term_attachment_id" readonly="1"/>-->
+                        <field name="x_delivery_term_signed_date"/>
+                        <field name="x_delivery_term_notes"/>
+
+                        <separator string="Revogação de Acessos"/>
+                        <field name="x_access_revoked_physical"/>
+                        <field name="x_access_revoked_physical_date" invisible="not x_access_revoked_physical"/>
+                        <field name="x_access_revoked_logical"/>
+                        <field name="x_access_revoked_logical_date" invisible="not x_access_revoked_logical"/>
+                        <field name="x_access_revoked_notes"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_hr_employee_tree_inherit_medoo_no_custom_fields" model="ir.ui.view">
+            <field name="name">hr.employee.tree.inherit.medoo.no.custom.fields</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_tree"/> <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="x_last_oea_check_date" invisible="1"/>
+                    <field name="x_next_oea_check_date" invisible="1"/>
+                    <field name="x_oea_check_status" invisible="1"/>
+                    <field name="x_oea_check_notes" invisible="1"/>
+                    <field name="x_badge_number" invisible="1"/>
+                    <field name="x_badge_issue_date" invisible="1"/>
+                    <field name="x_badge_return_date" invisible="1"/>
+                    <field name="x_access_control_id" invisible="1"/>
+                    <field name="x_delivery_term_attachment_id" invisible="1"/>
+                    <field name="x_delivery_term_signed_date" invisible="1"/>
+                    <field name="x_delivery_term_notes" invisible="1"/>
+                    <field name="x_access_revoked_physical" invisible="1"/>
+                    <field name="x_access_revoked_physical_date" invisible="1"/>
+                    <field name="x_access_revoked_logical" invisible="1"/>
+                    <field name="x_access_revoked_logical_date" invisible="1"/>
+                    <field name="x_access_revoked_notes" invisible="1"/>
+                    <field name="x_is_in_sensitive_position" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

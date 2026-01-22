@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="oea_dashboard_view_kanban" model="ir.ui.view">
+            <field name="name">oea.dashboard.kanban</field>
+            <field name="model">oea.dashboard</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_dashboard" create="false" delete="false">
+                    <field name="requirement_stats_json"/>
+                    <field name="risk_stats_json"/>
+                    <field name="action_plan_stats_json"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="o_kanban_record_body">
+                                <div class="container-fluid">
+                                <!-- Cards de Status - Layout Responsivo -->
+                                <div class="row mb-3">
+                                    <!-- OK -->
+                                    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
+                                        <div class="card text-white bg-success h-100">
+                                            <div class="card-body text-center d-flex flex-column justify-content-center">
+                                                <h2 class="card-title mb-2">
+                                                    <strong><t t-esc="JSON.parse(record.requirement_stats_json.raw_value).conforming || 0"/></strong>
+                                                </h2>
+                                                <p class="card-text mb-1"><small>O K</small></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- NOK -->
+                                    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
+                                        <div class="card text-white bg-danger h-100">
+                                            <div class="card-body text-center d-flex flex-column justify-content-center">
+                                                <h2 class="card-title mb-2">
+                                                    <strong><t t-esc="JSON.parse(record.requirement_stats_json.raw_value).non_conforming || 0"/></strong>
+                                                </h2>
+                                                <p class="card-text mb-1"><small>N O K</small></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- FLW -->
+                                    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
+                                        <div class="card text-white bg-warning h-100">
+                                            <div class="card-body text-center d-flex flex-column justify-content-center">
+                                                <h2 class="card-title mb-2">
+                                                    <strong><t t-esc="JSON.parse(record.requirement_stats_json.raw_value).in_progress || 0"/></strong>
+                                                </h2>
+                                                <p class="card-text mb-1"><small>F L W</small></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- WAT -->
+                                    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
+                                        <div class="card text-dark bg-light h-100">
+                                            <div class="card-body text-center d-flex flex-column justify-content-center">
+                                                <h2 class="card-title mb-2">
+                                                    <strong><t t-esc="JSON.parse(record.requirement_stats_json.raw_value).not_evaluated || 0"/></strong>
+                                                </h2>
+                                                <p class="card-text mb-1"><small>W.A.T</small></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Seção de Riscos e Planos de Ação -->
+                                <div class="row">
+                                    <!-- Gestão de Riscos -->
+                                    <div class="col-lg-6 col-md-12 mb-3">
+                                        <div class="card h-100">
+                                            <div class="card-header">
+                                                <h5 class="card-title mb-0">Gestão de Riscos</h5>
+                                            </div>
+                                            <div class="card-body d-flex flex-column justify-content-center">
+                                                <div class="mb-2">
+                                                    <strong>Nível Crítico:</strong> 
+                                                    <span class="badge bg-danger ms-2">
+                                                        <t t-esc="JSON.parse(record.risk_stats_json.raw_value).critical || 0"/>
+                                                    </span>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <strong>Nível Alto:</strong> 
+                                                    <span class="badge bg-warning ms-2">
+                                                        <t t-esc="JSON.parse(record.risk_stats_json.raw_value).high || 0"/>
+                                                    </span>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <strong>Nível Moderado:</strong> 
+                                                    <span class="badge bg-info ms-2">
+                                                        <t t-esc="JSON.parse(record.risk_stats_json.raw_value).moderate || 0"/>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Planos de Ação -->
+                                    <div class="col-lg-6 col-md-12 mb-3">
+                                        <div class="card h-100">
+                                            <div class="card-header">
+                                                <h5 class="card-title mb-0">Planos de Ação</h5>
+                                            </div>
+                                            <div class="card-body d-flex flex-column justify-content-center">
+                                                <div class="mb-2">
+                                                    <strong>Para Fazer:</strong> 
+                                                    <span class="badge bg-secondary ms-2">
+                                                        <t t-esc="JSON.parse(record.action_plan_stats_json.raw_value).to_do || 0"/>
+                                                    </span>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <strong>Andamento:</strong> 
+                                                    <span class="badge bg-primary ms-2">
+                                                        <t t-esc="JSON.parse(record.action_plan_stats_json.raw_value).in_progress || 0"/>
+                                                    </span>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <strong>Concluídos:</strong> 
+                                                    <span class="badge bg-success ms-2">
+                                                        <t t-esc="JSON.parse(record.action_plan_stats_json.raw_value).done || 0"/>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="action_oea_dashboard" model="ir.actions.act_window">
+            <field name="name">Painel de Controle OEA</field>
+            <field name="res_model">oea.dashboard</field>
+            <field name="view_mode">kanban</field>
+            <field name="usage">dashboard</field>
+            <field name="res_id" ref="main_oea_dashboard"/>
+        </record>
+
+        <menuitem
+            id="menu_custom_oea_root"
+            name="🌎OEA Compliance"
+            sequence="1"
+            action="action_oea_dashboard"
+            web_icon="custom_oea,static/description/icon.png"/>
+
+        <menuitem id="menu_oea_root" 
+            name="✍️Gestão OEA" 
+            parent="menu_custom_oea_root" 
+            sequence="10"/>
+            
+        <menuitem id="menu_pop_management_root" 
+            name="📄Gestão de Documentos" 
+            parent="menu_custom_oea_root" 
+            sequence="20"/>
+
+    </data>
+</odoo>

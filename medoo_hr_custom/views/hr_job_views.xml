@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_job_form_inherit_medoo" model="ir.ui.view">
+            <field name="name">hr.job.form.inherit.medoo</field>
+            <field name="model">hr.job</field>
+            <field name="inherit_id" ref="hr.view_hr_job_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='department_id']" position="after">
+                    <group string="Valoração de Sensibilidade OEA">
+                        <field name="x_area_atuacao"/>
+                        <field name="x_acesso_carga"/>
+                        <field name="x_acesso_documentacao"/>
+                        <field name="x_acesso_ti_sistemas"/>
+                        <field name="x_acesso_area_restrita"/>
+                        <field name="x_total_pontos_sensibilidade" readonly="1"/>
+                        <field name="x_classificacao_final_sensibilidade" readonly="1"/>
+                        <field name="x_is_sensitive_position" string="Cargo Sensível OEA (Automático)" readonly="1"/>
+                        <field name="x_sensitive_description" invisible="not x_is_sensitive_position"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
